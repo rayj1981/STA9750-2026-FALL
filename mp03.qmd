@@ -230,7 +230,7 @@ nta_map <- nta |>
 
 ## Task 5: Download PLUTO
 
-PLUTO has about 860,000 lots, but the API only returns 1,000 rows by default. The function asks for 50,000 rows at a time (`$limit`), moves forward with `$offset`, and stops when a page comes back shorter than the limit. I ask for only the columns I need and pause one second between requests to be polite.
+PLUTO has about 860,000 lots, but the API only returns 1,000 rows by default. The function asks for 25,000 rows at a time (`$limit`), moves forward with `$offset`, and stops when a page comes back shorter than the limit. I ask for only the columns I need and pause one second between requests to be polite.
 
 ```{r}
 #| label: task5-pluto
@@ -595,7 +595,7 @@ I use `numfloors` as the measure of height. Because a single data-entry error in
 
 tallest <- tract_data |>
   st_drop_geometry() |>
-  filter(!is.na(max_floors)) |>
+  filter(!is.na(max_floors), max_floors <= 110) |>
   summarize(max_floors = max(max_floors), .by = c(nta_name, borough)) |>
   slice_max(max_floors, n = 10, with_ties = FALSE)
 
