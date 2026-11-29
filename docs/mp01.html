@@ -170,7 +170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>As For Live events vs Pre-taped content. There were far fewer live-event titles than pre-taped titles: 286 compared with 24,141. The median viewing results were similar, with live events receiving 1.9 million total hours and pre-taped content receiving 1.8 million total hours. This suggests that a typical live event can receive a comparable amount of viewing to a typical pre-taped title.</p>
 <p>However, pre-taped content performed much better overall. The average pre-taped title received approximately 21.1 million total viewing hours, compared with 3.9 million for the average live event. The top 10 pre-taped titles averaged about 1.37 billion viewing hours, while the top 10 live events averaged about 37.7 million hours.</p>
 <p>Netflix should continue testing a small number of high-profile live events such as the the Paul vs.&nbsp;Tyson fight, especially events that can create marketing attention or attract new subscribers. However, the data suggests that Netflix should keep most of its content investment focused on pre-taped, multi-season shows because they generate much higher viewing hours overall.</p>
-<p>Lastly We suggest Netflix focus more on documentaries style shows.</p>
+<p>Lastly We suggest Netflix focus more on Limited series. To examine the performance of limited series, I summed viewing hours for each title across all reporting periods and ranked the titles with “Limited Series” in their names. The results show that several Korean dramas are among the most-viewed limited series in the Netflix catalog. King the Land: Limited Series had the highest total viewership, receiving approximately 1.34 billion hours across all seven reporting periods. Queen of Tears: Limited Series received about 1.10 billion hours across five periods, while True Beauty: Limited Series received approximately 1.07 billion hours across six periods. Other high-performing Korean titles include When Life Gives You Tangerines, My Demon, Love Next Door, and Crash Landing on You. These results suggest that Korean limited series can attract large international audiences and remain valuable in Netflix’s catalog over multiple reporting periods.</p>
 </section>
 <section id="task-1-3-loading-cleaning-fixing-data" class="level2">
 <h2 class="anchored" data-anchor-id="task-1-3-loading-cleaning-fixing-data">Task 1-3: Loading, Cleaning, Fixing Data</h2>
@@ -690,23 +690,23 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="vdbehmhtmg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vdbehmhtmg table {
+<div id="fsfxyqovmt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fsfxyqovmt table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vdbehmhtmg thead, #vdbehmhtmg tbody, #vdbehmhtmg tfoot, #vdbehmhtmg tr, #vdbehmhtmg td, #vdbehmhtmg th {
+#fsfxyqovmt thead, #fsfxyqovmt tbody, #fsfxyqovmt tfoot, #fsfxyqovmt tr, #fsfxyqovmt td, #fsfxyqovmt th {
   border-style: none;
 }
 
-#vdbehmhtmg p {
+#fsfxyqovmt p {
   margin: 0;
   padding: 0;
 }
 
-#vdbehmhtmg .gt_table {
+#fsfxyqovmt .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -732,12 +732,12 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-left-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_caption {
+#fsfxyqovmt .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vdbehmhtmg .gt_title {
+#fsfxyqovmt .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -749,7 +749,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-width: 0;
 }
 
-#vdbehmhtmg .gt_subtitle {
+#fsfxyqovmt .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -761,7 +761,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-width: 0;
 }
 
-#vdbehmhtmg .gt_heading {
+#fsfxyqovmt .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -773,13 +773,13 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_bottom_border {
+#fsfxyqovmt .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_col_headings {
+#fsfxyqovmt .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -794,7 +794,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_col_heading {
+#fsfxyqovmt .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -814,7 +814,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#vdbehmhtmg .gt_column_spanner_outer {
+#fsfxyqovmt .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -826,15 +826,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 4px;
 }
 
-#vdbehmhtmg .gt_column_spanner_outer:first-child {
+#fsfxyqovmt .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vdbehmhtmg .gt_column_spanner_outer:last-child {
+#fsfxyqovmt .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vdbehmhtmg .gt_column_spanner {
+#fsfxyqovmt .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -846,11 +846,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   width: 100%;
 }
 
-#vdbehmhtmg .gt_spanner_row {
+#fsfxyqovmt .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vdbehmhtmg .gt_group_heading {
+#fsfxyqovmt .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -876,7 +876,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   text-align: left;
 }
 
-#vdbehmhtmg .gt_empty_group_heading {
+#fsfxyqovmt .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -891,15 +891,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: middle;
 }
 
-#vdbehmhtmg .gt_from_md > :first-child {
+#fsfxyqovmt .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vdbehmhtmg .gt_from_md > :last-child {
+#fsfxyqovmt .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vdbehmhtmg .gt_row {
+#fsfxyqovmt .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -918,7 +918,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#vdbehmhtmg .gt_stub {
+#fsfxyqovmt .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -931,7 +931,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#vdbehmhtmg .gt_stub_row_group {
+#fsfxyqovmt .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -945,15 +945,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: top;
 }
 
-#vdbehmhtmg .gt_row_group_first td {
+#fsfxyqovmt .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vdbehmhtmg .gt_row_group_first th {
+#fsfxyqovmt .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vdbehmhtmg .gt_summary_row {
+#fsfxyqovmt .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -963,16 +963,16 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#vdbehmhtmg .gt_first_summary_row {
+#fsfxyqovmt .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_first_summary_row.thick {
+#fsfxyqovmt .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vdbehmhtmg .gt_last_summary_row {
+#fsfxyqovmt .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -982,7 +982,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_grand_summary_row {
+#fsfxyqovmt .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -992,7 +992,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#vdbehmhtmg .gt_first_grand_summary_row {
+#fsfxyqovmt .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1002,7 +1002,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_last_grand_summary_row_top {
+#fsfxyqovmt .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1012,11 +1012,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_striped {
+#fsfxyqovmt .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vdbehmhtmg .gt_table_body {
+#fsfxyqovmt .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1025,7 +1025,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_footnotes {
+#fsfxyqovmt .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1039,7 +1039,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_footnote {
+#fsfxyqovmt .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1048,7 +1048,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#vdbehmhtmg .gt_sourcenotes {
+#fsfxyqovmt .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1062,7 +1062,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#vdbehmhtmg .gt_sourcenote {
+#fsfxyqovmt .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1070,72 +1070,72 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#vdbehmhtmg .gt_left {
+#fsfxyqovmt .gt_left {
   text-align: left;
 }
 
-#vdbehmhtmg .gt_center {
+#fsfxyqovmt .gt_center {
   text-align: center;
 }
 
-#vdbehmhtmg .gt_right {
+#fsfxyqovmt .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vdbehmhtmg .gt_font_normal {
+#fsfxyqovmt .gt_font_normal {
   font-weight: normal;
 }
 
-#vdbehmhtmg .gt_font_bold {
+#fsfxyqovmt .gt_font_bold {
   font-weight: bold;
 }
 
-#vdbehmhtmg .gt_font_italic {
+#fsfxyqovmt .gt_font_italic {
   font-style: italic;
 }
 
-#vdbehmhtmg .gt_super {
+#fsfxyqovmt .gt_super {
   font-size: 65%;
 }
 
-#vdbehmhtmg .gt_footnote_marks {
+#fsfxyqovmt .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vdbehmhtmg .gt_asterisk {
+#fsfxyqovmt .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vdbehmhtmg .gt_indent_1 {
+#fsfxyqovmt .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vdbehmhtmg .gt_indent_2 {
+#fsfxyqovmt .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vdbehmhtmg .gt_indent_3 {
+#fsfxyqovmt .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vdbehmhtmg .gt_indent_4 {
+#fsfxyqovmt .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vdbehmhtmg .gt_indent_5 {
+#fsfxyqovmt .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vdbehmhtmg .katex-display {
+#fsfxyqovmt .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vdbehmhtmg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fsfxyqovmt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1229,23 +1229,23 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="ysrufrdrtl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ysrufrdrtl table {
+<div id="wyqrzuaruz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wyqrzuaruz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ysrufrdrtl thead, #ysrufrdrtl tbody, #ysrufrdrtl tfoot, #ysrufrdrtl tr, #ysrufrdrtl td, #ysrufrdrtl th {
+#wyqrzuaruz thead, #wyqrzuaruz tbody, #wyqrzuaruz tfoot, #wyqrzuaruz tr, #wyqrzuaruz td, #wyqrzuaruz th {
   border-style: none;
 }
 
-#ysrufrdrtl p {
+#wyqrzuaruz p {
   margin: 0;
   padding: 0;
 }
 
-#ysrufrdrtl .gt_table {
+#wyqrzuaruz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1271,12 +1271,12 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-left-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_caption {
+#wyqrzuaruz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ysrufrdrtl .gt_title {
+#wyqrzuaruz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1288,7 +1288,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-width: 0;
 }
 
-#ysrufrdrtl .gt_subtitle {
+#wyqrzuaruz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1300,7 +1300,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-width: 0;
 }
 
-#ysrufrdrtl .gt_heading {
+#wyqrzuaruz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1312,13 +1312,13 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_bottom_border {
+#wyqrzuaruz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_col_headings {
+#wyqrzuaruz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1333,7 +1333,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_col_heading {
+#wyqrzuaruz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1353,7 +1353,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#ysrufrdrtl .gt_column_spanner_outer {
+#wyqrzuaruz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1365,15 +1365,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 4px;
 }
 
-#ysrufrdrtl .gt_column_spanner_outer:first-child {
+#wyqrzuaruz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ysrufrdrtl .gt_column_spanner_outer:last-child {
+#wyqrzuaruz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ysrufrdrtl .gt_column_spanner {
+#wyqrzuaruz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1385,11 +1385,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   width: 100%;
 }
 
-#ysrufrdrtl .gt_spanner_row {
+#wyqrzuaruz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ysrufrdrtl .gt_group_heading {
+#wyqrzuaruz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1415,7 +1415,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   text-align: left;
 }
 
-#ysrufrdrtl .gt_empty_group_heading {
+#wyqrzuaruz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1430,15 +1430,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: middle;
 }
 
-#ysrufrdrtl .gt_from_md > :first-child {
+#wyqrzuaruz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ysrufrdrtl .gt_from_md > :last-child {
+#wyqrzuaruz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ysrufrdrtl .gt_row {
+#wyqrzuaruz .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1457,7 +1457,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#ysrufrdrtl .gt_stub {
+#wyqrzuaruz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1470,7 +1470,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#ysrufrdrtl .gt_stub_row_group {
+#wyqrzuaruz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1484,15 +1484,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: top;
 }
 
-#ysrufrdrtl .gt_row_group_first td {
+#wyqrzuaruz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ysrufrdrtl .gt_row_group_first th {
+#wyqrzuaruz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ysrufrdrtl .gt_summary_row {
+#wyqrzuaruz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1502,16 +1502,16 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#ysrufrdrtl .gt_first_summary_row {
+#wyqrzuaruz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_first_summary_row.thick {
+#wyqrzuaruz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ysrufrdrtl .gt_last_summary_row {
+#wyqrzuaruz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1521,7 +1521,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_grand_summary_row {
+#wyqrzuaruz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1531,7 +1531,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#ysrufrdrtl .gt_first_grand_summary_row {
+#wyqrzuaruz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1541,7 +1541,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_last_grand_summary_row_top {
+#wyqrzuaruz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1551,11 +1551,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_striped {
+#wyqrzuaruz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ysrufrdrtl .gt_table_body {
+#wyqrzuaruz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1564,7 +1564,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_footnotes {
+#wyqrzuaruz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1578,7 +1578,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_footnote {
+#wyqrzuaruz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1587,7 +1587,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#ysrufrdrtl .gt_sourcenotes {
+#wyqrzuaruz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1601,7 +1601,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#ysrufrdrtl .gt_sourcenote {
+#wyqrzuaruz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1609,72 +1609,72 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#ysrufrdrtl .gt_left {
+#wyqrzuaruz .gt_left {
   text-align: left;
 }
 
-#ysrufrdrtl .gt_center {
+#wyqrzuaruz .gt_center {
   text-align: center;
 }
 
-#ysrufrdrtl .gt_right {
+#wyqrzuaruz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ysrufrdrtl .gt_font_normal {
+#wyqrzuaruz .gt_font_normal {
   font-weight: normal;
 }
 
-#ysrufrdrtl .gt_font_bold {
+#wyqrzuaruz .gt_font_bold {
   font-weight: bold;
 }
 
-#ysrufrdrtl .gt_font_italic {
+#wyqrzuaruz .gt_font_italic {
   font-style: italic;
 }
 
-#ysrufrdrtl .gt_super {
+#wyqrzuaruz .gt_super {
   font-size: 65%;
 }
 
-#ysrufrdrtl .gt_footnote_marks {
+#wyqrzuaruz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ysrufrdrtl .gt_asterisk {
+#wyqrzuaruz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ysrufrdrtl .gt_indent_1 {
+#wyqrzuaruz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ysrufrdrtl .gt_indent_2 {
+#wyqrzuaruz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ysrufrdrtl .gt_indent_3 {
+#wyqrzuaruz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ysrufrdrtl .gt_indent_4 {
+#wyqrzuaruz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ysrufrdrtl .gt_indent_5 {
+#wyqrzuaruz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ysrufrdrtl .katex-display {
+#wyqrzuaruz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ysrufrdrtl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wyqrzuaruz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1767,23 +1767,23 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
 <span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Titles with Consistently High Viewership"</span></span>
 <span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="seooutalhx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#seooutalhx table {
+<div id="aaibudmtpv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#aaibudmtpv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#seooutalhx thead, #seooutalhx tbody, #seooutalhx tfoot, #seooutalhx tr, #seooutalhx td, #seooutalhx th {
+#aaibudmtpv thead, #aaibudmtpv tbody, #aaibudmtpv tfoot, #aaibudmtpv tr, #aaibudmtpv td, #aaibudmtpv th {
   border-style: none;
 }
 
-#seooutalhx p {
+#aaibudmtpv p {
   margin: 0;
   padding: 0;
 }
 
-#seooutalhx .gt_table {
+#aaibudmtpv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1809,12 +1809,12 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-left-color: #D3D3D3;
 }
 
-#seooutalhx .gt_caption {
+#aaibudmtpv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#seooutalhx .gt_title {
+#aaibudmtpv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1826,7 +1826,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-width: 0;
 }
 
-#seooutalhx .gt_subtitle {
+#aaibudmtpv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1838,7 +1838,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-width: 0;
 }
 
-#seooutalhx .gt_heading {
+#aaibudmtpv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1850,13 +1850,13 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#seooutalhx .gt_bottom_border {
+#aaibudmtpv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#seooutalhx .gt_col_headings {
+#aaibudmtpv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1871,7 +1871,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#seooutalhx .gt_col_heading {
+#aaibudmtpv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1891,7 +1891,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#seooutalhx .gt_column_spanner_outer {
+#aaibudmtpv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1903,15 +1903,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 4px;
 }
 
-#seooutalhx .gt_column_spanner_outer:first-child {
+#aaibudmtpv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#seooutalhx .gt_column_spanner_outer:last-child {
+#aaibudmtpv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#seooutalhx .gt_column_spanner {
+#aaibudmtpv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1923,11 +1923,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   width: 100%;
 }
 
-#seooutalhx .gt_spanner_row {
+#aaibudmtpv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#seooutalhx .gt_group_heading {
+#aaibudmtpv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1953,7 +1953,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   text-align: left;
 }
 
-#seooutalhx .gt_empty_group_heading {
+#aaibudmtpv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1968,15 +1968,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: middle;
 }
 
-#seooutalhx .gt_from_md > :first-child {
+#aaibudmtpv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#seooutalhx .gt_from_md > :last-child {
+#aaibudmtpv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#seooutalhx .gt_row {
+#aaibudmtpv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1995,7 +1995,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#seooutalhx .gt_stub {
+#aaibudmtpv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2008,7 +2008,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#seooutalhx .gt_stub_row_group {
+#aaibudmtpv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2022,15 +2022,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: top;
 }
 
-#seooutalhx .gt_row_group_first td {
+#aaibudmtpv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#seooutalhx .gt_row_group_first th {
+#aaibudmtpv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#seooutalhx .gt_summary_row {
+#aaibudmtpv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2040,16 +2040,16 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#seooutalhx .gt_first_summary_row {
+#aaibudmtpv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#seooutalhx .gt_first_summary_row.thick {
+#aaibudmtpv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#seooutalhx .gt_last_summary_row {
+#aaibudmtpv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2059,7 +2059,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#seooutalhx .gt_grand_summary_row {
+#aaibudmtpv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2069,7 +2069,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#seooutalhx .gt_first_grand_summary_row {
+#aaibudmtpv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2079,7 +2079,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-color: #D3D3D3;
 }
 
-#seooutalhx .gt_last_grand_summary_row_top {
+#aaibudmtpv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2089,11 +2089,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#seooutalhx .gt_striped {
+#aaibudmtpv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#seooutalhx .gt_table_body {
+#aaibudmtpv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2102,7 +2102,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#seooutalhx .gt_footnotes {
+#aaibudmtpv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2116,7 +2116,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#seooutalhx .gt_footnote {
+#aaibudmtpv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2125,7 +2125,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#seooutalhx .gt_sourcenotes {
+#aaibudmtpv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2139,7 +2139,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#seooutalhx .gt_sourcenote {
+#aaibudmtpv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2147,72 +2147,72 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#seooutalhx .gt_left {
+#aaibudmtpv .gt_left {
   text-align: left;
 }
 
-#seooutalhx .gt_center {
+#aaibudmtpv .gt_center {
   text-align: center;
 }
 
-#seooutalhx .gt_right {
+#aaibudmtpv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#seooutalhx .gt_font_normal {
+#aaibudmtpv .gt_font_normal {
   font-weight: normal;
 }
 
-#seooutalhx .gt_font_bold {
+#aaibudmtpv .gt_font_bold {
   font-weight: bold;
 }
 
-#seooutalhx .gt_font_italic {
+#aaibudmtpv .gt_font_italic {
   font-style: italic;
 }
 
-#seooutalhx .gt_super {
+#aaibudmtpv .gt_super {
   font-size: 65%;
 }
 
-#seooutalhx .gt_footnote_marks {
+#aaibudmtpv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#seooutalhx .gt_asterisk {
+#aaibudmtpv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#seooutalhx .gt_indent_1 {
+#aaibudmtpv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#seooutalhx .gt_indent_2 {
+#aaibudmtpv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#seooutalhx .gt_indent_3 {
+#aaibudmtpv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#seooutalhx .gt_indent_4 {
+#aaibudmtpv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#seooutalhx .gt_indent_5 {
+#aaibudmtpv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#seooutalhx .katex-display {
+#aaibudmtpv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#seooutalhx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#aaibudmtpv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2345,23 +2345,23 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
 <span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="st">"Viewing Time Spent on Shows and Movies"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="hwhzpmopci" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hwhzpmopci table {
+<div id="fheatabnlw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fheatabnlw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hwhzpmopci thead, #hwhzpmopci tbody, #hwhzpmopci tfoot, #hwhzpmopci tr, #hwhzpmopci td, #hwhzpmopci th {
+#fheatabnlw thead, #fheatabnlw tbody, #fheatabnlw tfoot, #fheatabnlw tr, #fheatabnlw td, #fheatabnlw th {
   border-style: none;
 }
 
-#hwhzpmopci p {
+#fheatabnlw p {
   margin: 0;
   padding: 0;
 }
 
-#hwhzpmopci .gt_table {
+#fheatabnlw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2387,12 +2387,12 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-left-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_caption {
+#fheatabnlw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hwhzpmopci .gt_title {
+#fheatabnlw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2404,7 +2404,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-width: 0;
 }
 
-#hwhzpmopci .gt_subtitle {
+#fheatabnlw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2416,7 +2416,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-width: 0;
 }
 
-#hwhzpmopci .gt_heading {
+#fheatabnlw .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2428,13 +2428,13 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_bottom_border {
+#fheatabnlw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_col_headings {
+#fheatabnlw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2449,7 +2449,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_col_heading {
+#fheatabnlw .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2469,7 +2469,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#hwhzpmopci .gt_column_spanner_outer {
+#fheatabnlw .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2481,15 +2481,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 4px;
 }
 
-#hwhzpmopci .gt_column_spanner_outer:first-child {
+#fheatabnlw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hwhzpmopci .gt_column_spanner_outer:last-child {
+#fheatabnlw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hwhzpmopci .gt_column_spanner {
+#fheatabnlw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2501,11 +2501,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   width: 100%;
 }
 
-#hwhzpmopci .gt_spanner_row {
+#fheatabnlw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hwhzpmopci .gt_group_heading {
+#fheatabnlw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2531,7 +2531,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   text-align: left;
 }
 
-#hwhzpmopci .gt_empty_group_heading {
+#fheatabnlw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2546,15 +2546,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: middle;
 }
 
-#hwhzpmopci .gt_from_md > :first-child {
+#fheatabnlw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hwhzpmopci .gt_from_md > :last-child {
+#fheatabnlw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hwhzpmopci .gt_row {
+#fheatabnlw .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2573,7 +2573,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#hwhzpmopci .gt_stub {
+#fheatabnlw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2586,7 +2586,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#hwhzpmopci .gt_stub_row_group {
+#fheatabnlw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2600,15 +2600,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: top;
 }
 
-#hwhzpmopci .gt_row_group_first td {
+#fheatabnlw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hwhzpmopci .gt_row_group_first th {
+#fheatabnlw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hwhzpmopci .gt_summary_row {
+#fheatabnlw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2618,16 +2618,16 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#hwhzpmopci .gt_first_summary_row {
+#fheatabnlw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_first_summary_row.thick {
+#fheatabnlw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hwhzpmopci .gt_last_summary_row {
+#fheatabnlw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2637,7 +2637,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_grand_summary_row {
+#fheatabnlw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2647,7 +2647,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#hwhzpmopci .gt_first_grand_summary_row {
+#fheatabnlw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2657,7 +2657,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_last_grand_summary_row_top {
+#fheatabnlw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2667,11 +2667,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_striped {
+#fheatabnlw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hwhzpmopci .gt_table_body {
+#fheatabnlw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2680,7 +2680,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_footnotes {
+#fheatabnlw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2694,7 +2694,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_footnote {
+#fheatabnlw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2703,7 +2703,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#hwhzpmopci .gt_sourcenotes {
+#fheatabnlw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2717,7 +2717,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#hwhzpmopci .gt_sourcenote {
+#fheatabnlw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2725,72 +2725,72 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#hwhzpmopci .gt_left {
+#fheatabnlw .gt_left {
   text-align: left;
 }
 
-#hwhzpmopci .gt_center {
+#fheatabnlw .gt_center {
   text-align: center;
 }
 
-#hwhzpmopci .gt_right {
+#fheatabnlw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hwhzpmopci .gt_font_normal {
+#fheatabnlw .gt_font_normal {
   font-weight: normal;
 }
 
-#hwhzpmopci .gt_font_bold {
+#fheatabnlw .gt_font_bold {
   font-weight: bold;
 }
 
-#hwhzpmopci .gt_font_italic {
+#fheatabnlw .gt_font_italic {
   font-style: italic;
 }
 
-#hwhzpmopci .gt_super {
+#fheatabnlw .gt_super {
   font-size: 65%;
 }
 
-#hwhzpmopci .gt_footnote_marks {
+#fheatabnlw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hwhzpmopci .gt_asterisk {
+#fheatabnlw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hwhzpmopci .gt_indent_1 {
+#fheatabnlw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hwhzpmopci .gt_indent_2 {
+#fheatabnlw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hwhzpmopci .gt_indent_3 {
+#fheatabnlw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hwhzpmopci .gt_indent_4 {
+#fheatabnlw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hwhzpmopci .gt_indent_5 {
+#fheatabnlw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hwhzpmopci .katex-display {
+#fheatabnlw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hwhzpmopci div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fheatabnlw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2962,23 +2962,23 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
 <span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="jezyfxvgxm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jezyfxvgxm table {
+<div id="yrwzfixdrf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yrwzfixdrf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jezyfxvgxm thead, #jezyfxvgxm tbody, #jezyfxvgxm tfoot, #jezyfxvgxm tr, #jezyfxvgxm td, #jezyfxvgxm th {
+#yrwzfixdrf thead, #yrwzfixdrf tbody, #yrwzfixdrf tfoot, #yrwzfixdrf tr, #yrwzfixdrf td, #yrwzfixdrf th {
   border-style: none;
 }
 
-#jezyfxvgxm p {
+#yrwzfixdrf p {
   margin: 0;
   padding: 0;
 }
 
-#jezyfxvgxm .gt_table {
+#yrwzfixdrf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3004,12 +3004,12 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-left-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_caption {
+#yrwzfixdrf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jezyfxvgxm .gt_title {
+#yrwzfixdrf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3021,7 +3021,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-width: 0;
 }
 
-#jezyfxvgxm .gt_subtitle {
+#yrwzfixdrf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3033,7 +3033,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-width: 0;
 }
 
-#jezyfxvgxm .gt_heading {
+#yrwzfixdrf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3045,13 +3045,13 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_bottom_border {
+#yrwzfixdrf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_col_headings {
+#yrwzfixdrf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3066,7 +3066,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_col_heading {
+#yrwzfixdrf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3086,7 +3086,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#jezyfxvgxm .gt_column_spanner_outer {
+#yrwzfixdrf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3098,15 +3098,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 4px;
 }
 
-#jezyfxvgxm .gt_column_spanner_outer:first-child {
+#yrwzfixdrf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jezyfxvgxm .gt_column_spanner_outer:last-child {
+#yrwzfixdrf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jezyfxvgxm .gt_column_spanner {
+#yrwzfixdrf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3118,11 +3118,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   width: 100%;
 }
 
-#jezyfxvgxm .gt_spanner_row {
+#yrwzfixdrf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jezyfxvgxm .gt_group_heading {
+#yrwzfixdrf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3148,7 +3148,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   text-align: left;
 }
 
-#jezyfxvgxm .gt_empty_group_heading {
+#yrwzfixdrf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3163,15 +3163,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: middle;
 }
 
-#jezyfxvgxm .gt_from_md > :first-child {
+#yrwzfixdrf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jezyfxvgxm .gt_from_md > :last-child {
+#yrwzfixdrf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jezyfxvgxm .gt_row {
+#yrwzfixdrf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3190,7 +3190,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   overflow-x: hidden;
 }
 
-#jezyfxvgxm .gt_stub {
+#yrwzfixdrf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3203,7 +3203,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#jezyfxvgxm .gt_stub_row_group {
+#yrwzfixdrf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3217,15 +3217,15 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   vertical-align: top;
 }
 
-#jezyfxvgxm .gt_row_group_first td {
+#yrwzfixdrf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jezyfxvgxm .gt_row_group_first th {
+#yrwzfixdrf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jezyfxvgxm .gt_summary_row {
+#yrwzfixdrf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3235,16 +3235,16 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#jezyfxvgxm .gt_first_summary_row {
+#yrwzfixdrf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_first_summary_row.thick {
+#yrwzfixdrf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jezyfxvgxm .gt_last_summary_row {
+#yrwzfixdrf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3254,7 +3254,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_grand_summary_row {
+#yrwzfixdrf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3264,7 +3264,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#jezyfxvgxm .gt_first_grand_summary_row {
+#yrwzfixdrf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3274,7 +3274,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-top-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_last_grand_summary_row_top {
+#yrwzfixdrf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3284,11 +3284,11 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_striped {
+#yrwzfixdrf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jezyfxvgxm .gt_table_body {
+#yrwzfixdrf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3297,7 +3297,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-bottom-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_footnotes {
+#yrwzfixdrf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3311,7 +3311,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_footnote {
+#yrwzfixdrf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3320,7 +3320,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#jezyfxvgxm .gt_sourcenotes {
+#yrwzfixdrf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3334,7 +3334,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   border-right-color: #D3D3D3;
 }
 
-#jezyfxvgxm .gt_sourcenote {
+#yrwzfixdrf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3342,72 +3342,72 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
   padding-right: 5px;
 }
 
-#jezyfxvgxm .gt_left {
+#yrwzfixdrf .gt_left {
   text-align: left;
 }
 
-#jezyfxvgxm .gt_center {
+#yrwzfixdrf .gt_center {
   text-align: center;
 }
 
-#jezyfxvgxm .gt_right {
+#yrwzfixdrf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jezyfxvgxm .gt_font_normal {
+#yrwzfixdrf .gt_font_normal {
   font-weight: normal;
 }
 
-#jezyfxvgxm .gt_font_bold {
+#yrwzfixdrf .gt_font_bold {
   font-weight: bold;
 }
 
-#jezyfxvgxm .gt_font_italic {
+#yrwzfixdrf .gt_font_italic {
   font-style: italic;
 }
 
-#jezyfxvgxm .gt_super {
+#yrwzfixdrf .gt_super {
   font-size: 65%;
 }
 
-#jezyfxvgxm .gt_footnote_marks {
+#yrwzfixdrf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jezyfxvgxm .gt_asterisk {
+#yrwzfixdrf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jezyfxvgxm .gt_indent_1 {
+#yrwzfixdrf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jezyfxvgxm .gt_indent_2 {
+#yrwzfixdrf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jezyfxvgxm .gt_indent_3 {
+#yrwzfixdrf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jezyfxvgxm .gt_indent_4 {
+#yrwzfixdrf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jezyfxvgxm .gt_indent_5 {
+#yrwzfixdrf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jezyfxvgxm .katex-display {
+#yrwzfixdrf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jezyfxvgxm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yrwzfixdrf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3451,9 +3451,51 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
 </div>
 </div>
 </div>
-<p>```</p>
-<p>If a title was marked as a live event in any period, it is labeled Live events. Otherwise, it is labeled Pre-taped content. For each content type, it calculates: Number of titles, Average total hours viewed, and Median total hours viewed. It selects the 10 titles with the highest total hours viewed in each content type and calculates the average viewing hours for those top 10 titles.</p>
-<p>This report shows that there are almost no live events compared to the pre-taped events (286 vs 24,141). They had similar median hours viewed with live events receiving 1.9 million hours and pre-taped content receiving 1.8 million hours. This shows that on average both Live events and Pre-taped content perform on par with each other.</p>
+<pre><code>
+If a title was marked as a live event in any period, it is labeled Live events. Otherwise, it is labeled Pre-taped content. For each content type, it calculates: Number of titles, Average total hours viewed, and Median total hours viewed. It selects the 10 titles with the highest total hours viewed in each content type and calculates the average viewing hours for those top 10 titles.
+
+This report shows that there are almost no live events compared to the pre-taped events (286 vs 24,141). They had similar median hours viewed with live events receiving 1.9 million hours and pre-taped content receiving 1.8 million hours. This shows that on average both Live events and Pre-taped content perform on par with each other.
+
+
+::: {.cell}
+
+```{.r .cell-code}
+possible_documentaries &lt;- NETFLIX_DATA |&gt;
+  filter(
+    str_detect(
+      title,
+      regex(
+        "Limited Series",
+        ignore_case = TRUE
+      )
+    )
+  ) |&gt;
+  summarize(
+    total_hours_viewed = sum(hours_viewed, na.rm = TRUE),
+    periods_present = n_distinct(period),
+    .by = title
+  ) |&gt;
+  arrange(desc(total_hours_viewed))
+
+possible_documentaries |&gt;
+  slice_head(n = 30)</code></pre>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 30 × 3
+   title                                      total_hours_viewed periods_present
+   &lt;chr&gt;                                                   &lt;dbl&gt;           &lt;int&gt;
+ 1 King the Land: Limited Series                      1344600000               7
+ 2 Queen of Tears: Limited Series                     1103300000               5
+ 3 True Beauty: Limited Series                        1071900000               6
+ 4 Fool Me Once: Limited Series                        887600000               5
+ 5 When Life Gives You Tangerines: Limited S…          747000000               3
+ 6 My Demon: Limited Series                            742000000               6
+ 7 Love Next Door: Limited Series                      699500000               4
+ 8 Bon Appetit, Your Majesty: Limited Series           691100000               2
+ 9 Adolescence: Limited Series                         657800000               3
+10 Crash Landing on You: Limited Series                628500000               6
+# ℹ 20 more rows</code></pre>
+</div>
+<p>:::</p>
 </section>
 <section id="more-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="more-analysis">More analysis</h2>
@@ -3564,7 +3606,7 @@ $ live_event         &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/rj2864\.github\.io\/STA9750-2026-FALL\/");
+        var filterRegex = new RegExp("https:\/\/rayj1981\.github\.io\/STA9750-2026-FALL\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
