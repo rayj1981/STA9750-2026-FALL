@@ -1,0 +1,623 @@
+---
+title: "Weather, Seasons and Demand for NYC Homeless Services"
+subtitle: "Individual Technical Report: How do seasonal and weather conditions affect resource use?"
+author: "Raymond Jiang"
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-title: "On This Page"
+    toc-depth: 3
+    code-fold: true
+    fig-align: center
+execute:
+  warning: false
+  message: false
+---
+
+## Overview
+
+### Background and Motivation
+
+> **Overarching Question (OQ)**: How has NYC's homeless population changed over the past decade, and have the city's shelter and support resources kept pace with that change across neighborhoods?
+>
+> **Specific Question (SQ)**: Do colder temperatures lead to increases in 311 homeless-service requests, and how do other seasonal and weather conditions affect demand?
+
+Most of our team's questions focus on where people experiencing homelessness come from and where the city's resources are located. The Office of the New York State Comptroller reported a 78% increase in New York City's unsheltered population since 2019. In this report, I focus on timing. Even if services are located in the right neighborhoods, they may not be enough when demand increases during certain times of the year.
+
+I matched 311 homeless-service requests with daily weather from Central Park. A request is made when someone notices a person who may need help and reports it to the city. The data therefore measures public reports, not the actual number of people experiencing homelessness. I examine how temperature relates to daily requests, whether rain, snow, and extreme heat matter, and whether the pattern changes below freezing.
+
+## Data Sources and Preparation
+
+### Where the Data Comes From
+
+I used two public data sources, both downloaded through their APIs. The first is NYC 311 Service Requests from NYC Open Data. I requested three complaint types: Homeless Person Assistance, Encampment, and Homeless Street Condition, along with only the columns needed for the analysis. The data is downloaded in pages of 50,000 rows and sorted by a fixed field. If the full dataset cannot be reached, the code attempts to use the Homeless 311 dataset used by my teammates.
+
+The second source is daily weather data from NOAA's National Centers for Environmental Information. I collected maximum and minimum temperature, precipitation, snowfall, and snow depth from the Central Park station. One station cannot capture weather differences across all five boroughs, which is a limitation of this analysis.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(dplyr)
+library(tidyr)
+library(readr)
+library(lubridate)
+library(ggplot2)
+library(scales)
+library(httr2)
+library(sandwich)
+library(lmtest)
+library(gt)
+library(patchwork)
+
+set.seed(9750)
+
+theme_set(
+  theme_minimal(base_size = 12) +
+    theme(plot.title = element_text(face = "bold", size = 13),
+          plot.title.position = "plot",
+          plot.caption = element_text(hjust = 0),
+          panel.grid.minor = element_blank()))
+
+col_main <- viridisLite::mako(1, begin = 0.35)
+col_alt  <- viridisLite::mako(1, begin = 0.78)
+
+# Small text helpers so every number in the prose comes from the code
+chg     <- function(rr) paste0(sprintf("%.0f%%", abs(rr - 1) * 100), ifelse(rr >= 1, " more", " fewer"))
+ci_txt  <- function(lo, hi) sprintf("95%% CI %.2f to %.2f", lo, hi)
+p_txt   <- function(p) ifelse(p < 0.001, "p < 0.001", sprintf("p = %.3f", p))
+```
+
+```{r}
+#| label: acquire-functions
+
+# 1) NYC 311: page through the Socrata API, caching the result on disk
+fetch_311 <- function(path = "data/individual_report/homeless_311_weather.csv") {
+  if (!file.exists(path) || file.info(path)$size == 0) {
+    dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)
+
+    pull <- function(endpoint, where = NULL) {
+      batch <- 50000; offset <- 0; pieces <- list()
+      repeat {
+        req <- request(endpoint) |>
+          req_url_query(`$select` = "unique_key,created_date,complaint_type,borough,agency",
+                        `$order`  = "unique_key",     # stable order so paging is safe
+                        `$limit`  = batch, `$offset` = offset)
+        if (!is.null(where)) req <- req_url_query(req, `$where` = where)
+        resp  <- req |> req_retry(max_tries = 3) |> req_perform()
+        piece <- read_csv(I(resp_body_string(resp)),
+                          col_types = cols(.default = col_character()),
+                          show_col_types = FALSE)
+        pieces[[length(pieces) + 1]] <- piece
+        if (nrow(piece) < batch) break
+        offset <- offset + batch
+      }
+      bind_rows(pieces)
+    }
+
+    out <- tryCatch(
+      pull("https://data.cityofnewyork.us/resource/erm2-nwe9.csv",
+           where = "complaint_type in ('Homeless Person Assistance','Encampment','Homeless Street Condition')"),
+      error = function(e) {
+        warning("Full 311 pull failed (", conditionMessage(e),
+                "); falling back to the Homeless 311 extract.")
+        pull("https://data.cityofnewyork.us/resource/heuw-79cz.csv")
+      })
+    write_csv(out, path)
+  }
+  read_csv(path, col_types = cols(.default = col_character()), show_col_types = FALSE)
+}
+
+# 2) NOAA NCEI daily summaries for Central Park (no API token needed)
+fetch_weather <- function(path = "data/individual_report/central_park_weather.csv",
+                          start = "2020-01-01", end = as.character(Sys.Date())) {
+  if (!file.exists(path) || file.info(path)$size == 0) {
+    dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)
+    resp <- request("https://www.ncei.noaa.gov/access/services/data/v1") |>
+      req_url_query(dataset = "daily-summaries", stations = "USW00094728",
+                    startDate = start, endDate = end,
+                    dataTypes = "TMAX,TMIN,PRCP,SNOW,SNWD",
+                    units = "standard", format = "csv") |>
+      req_retry(max_tries = 3) |>
+      req_perform()
+    writeLines(resp_body_string(resp), path)
+  }
+  read_csv(path, show_col_types = FALSE)
+}
+```
+
+```{r}
+#| label: acquire-run
+
+raw_311 <- fetch_311()
+raw_wx  <- fetch_weather()
+```
+
+## Preparing the Data
+
+### Building a Daily Table
+
+I count each request on its creation date and calculate daily totals. The code separates Encampment requests from all other requests. The second group includes both Homeless Person Assistance and Homeless Street Condition, so I refer to it as non-encampment requests. Days with no requests are assigned zero, and the final day is removed because it may be incomplete.
+
+Daily average temperature is the midpoint between the maximum and minimum temperatures. Missing snowfall and snow-depth values are set to zero in the code, an assumption that should be checked against NOAA's documentation.
+
+```{r}
+#| label: prep
+
+calls <- raw_311 |>
+  mutate(created = ymd_hms(created_date, tz = "America/New_York"),
+         date    = as_date(created),
+         type    = if_else(complaint_type == "Encampment", "enc", "assist"))
+
+wx <- raw_wx |>
+  transmute(date = as_date(DATE),
+            TMAX = as.numeric(TMAX), TMIN = as.numeric(TMIN),
+            PRCP = as.numeric(PRCP),
+            SNOW = replace_na(as.numeric(SNOW), 0),
+            SNWD = replace_na(as.numeric(SNWD), 0),
+            tavg = (TMAX + TMIN) / 2)
+
+end_date <- min(max(wx$date), max(calls$date) - 1)
+
+daily_type <- calls |>
+  count(date, type) |>
+  pivot_wider(names_from = type, values_from = n, values_fill = 0)
+
+d <- tibble(date = seq(as_date("2020-01-01"), end_date, by = "day")) |>
+  left_join(count(calls, date, name = "n"), by = "date") |>
+  left_join(daily_type, by = "date") |>
+  mutate(across(c(n, assist, enc), ~ replace_na(.x, 0))) |>
+  left_join(wx, by = "date") |>
+  mutate(ym        = format(date, "%Y-%m"),
+         dow       = factor(wday(date, label = TRUE, week_start = 1), ordered = FALSE),
+         month     = month(date),
+         year      = year(date),
+         t         = tavg / 10,                    # temperature in units of 10\u00B0F
+         rain      = as.integer(PRCP >= 0.1),
+         heavy     = as.integer(PRCP >= 0.5),
+         snowcover = as.integer(SNWD > 0),
+         hot       = as.integer(TMAX >= 90),
+         PRCP_l1   = lag(PRCP))
+
+# Modeling days: weather must be present (see quality checks below)
+d_ok <- d |> filter(!is.na(tavg), !is.na(PRCP), !is.na(PRCP_l1))
+```
+
+### Checking the Weather Data
+
+Before fitting the models, I checked for missing weather records and repeated dates. Missing weather matters because the models can only use days with the required observations.
+
+```{r}
+#| label: quality-weather
+
+gap_tab <- d |>
+  group_by(Year = year) |>
+  summarise(`Days in window` = n(),
+            `Days with weather` = sum(!is.na(tavg)),
+            `Days missing` = sum(is.na(tavg)),
+            .groups = "drop") |>
+  mutate(`Share missing` = `Days missing` / `Days in window`)
+
+gap_tab |>
+  gt() |>
+  fmt_percent(`Share missing`, decimals = 1) |>
+  tab_header(title = md("**Central Park Weather Coverage by Year**"),
+             subtitle = "Days in the 311 window with and without NOAA weather values") |>
+  tab_source_note("Source: NOAA NCEI daily summaries, station USW00094728") |>
+  tab_options(table.width = pct(100), heading.align = "left",
+              column_labels.font.weight = "bold")
+
+worst_year <- gap_tab |> slice_max(`Share missing`, n = 1)
+if (worst_year$`Share missing` > 0.05)
+  warning("More than 5% of days are missing weather in ", worst_year$Year,
+          ". Check the station download before interpreting results.")
+```
+
+```{r}
+#| label: quality-keys
+#| include: false
+
+k <- list()
+k$n_calls   <- comma(nrow(calls))
+k$first     <- format(min(calls$date), "%B %Y")
+k$last      <- format(max(calls$date), "%B %Y")
+k$n_window  <- comma(nrow(d))
+k$n_used    <- comma(nrow(d_ok))
+k$n_missing <- comma(sum(is.na(d$tavg)))
+k$pct_miss  <- sprintf("%.1f%%", 100 * mean(is.na(d$tavg)))
+k$enc_share <- sprintf("%.0f%%", 100 * mean(calls$type == "enc"))
+```
+
+Out of the `r k$n_window` days in the window, `r k$n_missing` (`r k$pct_miss`) have no weather record, and I leave them out of every model. If these days were missing at random, we would only lose some precision. However, gaps in certain seasons or years would remove whole parts of the calendar, which is why the table shows the gaps by year and the code gives a warning.
+
+### Checking the 311 Data
+
+```{r}
+#| label: quality-311
+
+type_year <- calls |>
+  mutate(Year = year(date),
+         Type = if_else(type == "enc", "Encampment", "Non-encampment")) |>
+  count(Year, Type) |>
+  pivot_wider(names_from = Type, values_from = n, values_fill = 0) |>
+  mutate(Total = Encampment + `Non-encampment`)
+
+type_year |>
+  gt() |>
+  fmt_number(c(Encampment, `Non-encampment`, Total), decimals = 0) |>
+  tab_header(title = md("**Homeless-Related 311 Requests by Year and Type**"),
+             subtitle = "Requests created per calendar year") |>
+  tab_source_note("Source: NYC Open Data (311 Service Requests)") |>
+  tab_options(table.width = pct(100), heading.align = "left",
+              column_labels.font.weight = "bold")
+```
+
+Two things stand out. Encampment requests are almost absent in 2020 and appear more consistently from 2021 onward, which may reflect a change in how requests were recorded. I therefore avoid interpreting year-to-year changes in this category as direct changes in street conditions. The non-encampment category also combines two complaint types, so it should not be read as Homeless Person Assistance alone.
+
+Total requests have also increased since 2020. To avoid mixing this growth with temperature effects, the models compare days within the same calendar month and year. I count requests by creation date, regardless of whether they have been closed. These counts reflect what residents notice and report, so changes may reflect both actual need and public reporting.
+
+## Exploring the Data
+
+```{r}
+#| label: fig-volume
+#| fig-cap: "Request volume has grown since 2020, and weekdays are busier than weekends."
+#| fig-width: 10
+#| fig-height: 4.2
+
+p_year <- type_year |>
+  pivot_longer(c(Encampment, `Non-encampment`), names_to = "Type", values_to = "n") |>
+  ggplot(aes(factor(Year), n, fill = Type)) +
+  geom_col(width = 0.72, color = "white") +
+  scale_fill_manual(values = c(Encampment = col_alt, `Non-encampment` = col_main)) +
+  scale_y_continuous(labels = comma, expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "Requests per year", x = NULL, y = "Requests", fill = NULL) +
+  theme(legend.position = "bottom", panel.grid.major.x = element_blank())
+
+p_dow <- d |>
+  group_by(dow) |>
+  summarise(mean_calls = mean(n), .groups = "drop") |>
+  ggplot(aes(dow, mean_calls)) +
+  geom_col(width = 0.7, fill = col_main) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "Average requests by weekday", x = NULL, y = "Requests per day",
+       caption = "Source: NYC Open Data (311)") +
+  theme(panel.grid.major.x = element_blank())
+
+p_year + p_dow
+```
+
+As shown in @fig-volume, Sunday has the fewest requests on average, while the middle of the week is busier. I include weekday controls in the models so this pattern is not mistaken for a weather effect.
+
+In @fig-monthly, warmer months generally have more requests, but later years also have more requests across a range of temperatures. The raw plot therefore combines seasonal changes with growth over time. It shows the overall pattern, but cannot tell us whether temperature itself is related to requests.
+
+```{r}
+#| label: fig-monthly
+#| fig-cap: "Each dot is one month. Warmer months have more requests, but season and growth over time are mixed into this picture."
+#| fig-width: 7
+#| fig-height: 5
+
+monthly <- d |>
+  filter(!is.na(tavg)) |>
+  group_by(ym) |>
+  summarise(days = n(), per_day = mean(n), temp = mean(tavg),
+            yr = first(year), .groups = "drop") |>
+  filter(days >= 28)
+
+p_monthly <- ggplot(monthly, aes(temp, per_day, color = yr)) +
+  geom_point(size = 2.4) +
+  scale_color_viridis_c(option = "mako", direction = -1, name = "Year",
+                        breaks = seq(2020, 2026, 2)) +
+  labs(title = "Raw: warm months have more calls",
+       subtitle = "Confounded by season and trend",
+       x = "Mean monthly temperature (\u00B0F)", y = "Average requests per day",
+       caption = "Source: NYC Open Data (311), NOAA NCEI")
+p_monthly
+
+k$r_monthly <- sprintf("%.2f", cor(monthly$temp, monthly$per_day))
+```
+
+## Methods: Measuring the Effect of Weather
+
+**The outcome and model.** The outcome is the daily number of 311 requests. I use negative binomial regression because the variation in the counts is larger than their average. Results are reported as *rate ratios*: 1.13 means 13% more expected requests, while 0.90 means 10% fewer, holding other variables constant.
+
+**Accounting for time.** Each model includes month-year and weekday terms. These controls account for seasonal differences, growth in requests, and weekday patterns. The temperature estimate compares days within the same month and year.
+
+**Uncertainty.** Nearby days may be related, which can make standard errors too small. I use Newey-West standard errors with a seven-observation lag and compare the cold-weather result with other methods. Because dates with missing weather are excluded, seven observations may not always equal seven calendar days.
+
+**Below freezing.** I focus on November through March days at or below 32°F. I estimate the effect of each additional 10°F of cold and compare temperature bands with expected request counts based on month, weekday, precipitation, and snow cover. Bootstrap resampling estimates uncertainty for these comparisons.
+
+```{r}
+#| label: model-helpers
+
+# Negative binomial fit with dispersion estimated from a Poisson fit,
+# plus Newey-West (7-day) covariance. `MASS::negative.binomial` supplies the family.
+fit_nb <- function(formula, data, lag = 7) {
+  pois  <- glm(formula, family = poisson, data = data)
+  mu    <- fitted(pois)
+  y     <- model.response(model.frame(pois))
+  alpha <- max(sum((y - mu)^2 - mu) / sum(mu^2), 0.01)
+  fit   <- glm(formula, family = MASS::negative.binomial(theta = 1 / alpha), data = data)
+  list(fit = fit, alpha = alpha,
+       vcov = NeweyWest(fit, lag = lag, prewhite = FALSE, adjust = FALSE))
+}
+
+# Rate ratios with 95% CI and p-values for chosen terms
+rr_tab <- function(m, terms, V = m$vcov) {
+  est <- coef(m$fit)[terms]
+  se  <- sqrt(diag(V))[terms]
+  tibble(term = terms, rr = exp(est), lo = exp(est - 1.96 * se),
+         hi = exp(est + 1.96 * se), p = 2 * pnorm(-abs(est / se)))
+}
+```
+
+## Results
+
+### Across the Year, Warmer Days Bring More Requests
+
+```{r}
+#| label: model-full
+
+m1 <- fit_nb(n ~ factor(ym) + dow + t + PRCP + SNOW, d_ok)
+r1 <- rr_tab(m1, c("t", "PRCP", "SNOW"))
+
+d_ok <- d_ok |>
+  mutate(tbin = cut(tavg, c(-Inf, 25, 32, 45, 60, 75, 85, Inf),
+                    labels = c("<25", "25-32", "32-45", "45-60", "60-75", "75-85", ">85")),
+         tbin = relevel(tbin, ref = "45-60"))
+m_bins <- fit_nb(n ~ factor(ym) + dow + tbin + PRCP + SNOW, d_ok)
+bin_terms <- paste0("tbin", setdiff(levels(d_ok$tbin), "45-60"))
+r_bins <- rr_tab(m_bins, bin_terms) |>
+  mutate(band = sub("^tbin", "", term)) |>
+  bind_rows(tibble(term = "ref", rr = 1, lo = 1, hi = 1, p = NA, band = "45-60")) |>
+  mutate(band = factor(band, levels = c("<25", "25-32", "32-45", "45-60", "60-75", "75-85", ">85")))
+
+k$t_chg <- chg(r1$rr[r1$term == "t"])
+k$t_rr  <- sprintf("%.2f", r1$rr[r1$term == "t"])
+k$t_ci  <- ci_txt(r1$lo[r1$term == "t"], r1$hi[r1$term == "t"])
+k$t_p   <- p_txt(r1$p[r1$term == "t"])
+b <- function(x, col) r_bins[[col]][r_bins$band == x]
+k$b3245 <- chg(b("32-45", "rr")); k$b2532 <- chg(b("25-32", "rr"))
+k$b6075 <- chg(b("60-75", "rr")); k$b7585 <- chg(b("75-85", "rr"))
+```
+
+After accounting for month, year, and weekday, each additional 10°F of warmth is associated with **`r k$t_chg`** requests per day (rate ratio `r k$t_rr`, `r k$t_ci`, `r k$t_p`). This is smaller than the raw monthly relationship because the raw plot also reflects seasonality and growth over time. However, the adjusted relationship remains.
+
+The relationship also changes across temperature ranges. @fig-bins compares each group with days between 45°F and 60°F in the same month and year. Days between 32°F and 45°F have `r k$b3245` requests, and days between 25°F and 32°F have `r k$b2532`. Above 60°F, requests are `r k$b6075` at 60°F to 75°F and `r k$b7585` at 75°F to 85°F, before leveling off. The next section looks at what happens below freezing.
+
+```{r}
+#| label: fig-bins
+#| fig-cap: "Requests relative to days of 45-60\u00B0F in the same month and weekday, with 95% confidence intervals."
+#| fig-width: 8
+#| fig-height: 4.5
+
+p_bins <- ggplot(r_bins, aes(band, rr, group = 1)) +
+  geom_hline(yintercept = 1, linetype = "dashed", color = "gray50") +
+  geom_line(color = col_main) +
+  geom_pointrange(aes(ymin = lo, ymax = hi), color = col_main) +
+  labs(title = "Adjusted effect of daily temperature",
+       x = "Daily average temperature (\u00B0F)",
+       y = "Requests relative to 45-60\u00B0F days",
+       caption = "Source: NYC Open Data (311), NOAA NCEI")
+p_bins
+```
+
+### Rain, Snow, and Extreme Heat Matter Much Less
+
+```{r}
+#| label: model-other
+
+m2 <- fit_nb(n ~ factor(ym) + dow + t + rain + heavy + snowcover + hot + PRCP_l1, d_ok)
+r2 <- rr_tab(m2, c("rain", "heavy", "snowcover", "hot", "PRCP_l1", "t")) |>
+  mutate(label = factor(c("Rain >= 0.1 in", "Heavy rain >= 0.5 in", "Snow on ground",
+                          "Hot day >= 90\u00B0F", "Previous-day rain (per inch)", "+10\u00B0F warmer"),
+                        levels = rev(c("Rain >= 0.1 in", "Heavy rain >= 0.5 in", "Snow on ground",
+                                       "Hot day >= 90\u00B0F", "Previous-day rain (per inch)", "+10\u00B0F warmer"))))
+g <- function(x, col) r2[[col]][r2$term == x]
+k$rain_rr   <- sprintf("%.2f", g("rain", "rr")); k$rain_p <- p_txt(g("rain", "p"))
+k$snow_chg  <- chg(g("snowcover", "rr")); k$snow_p <- p_txt(g("snowcover", "p"))
+k$hot_chg   <- chg(g("hot", "rr"));       k$hot_p  <- p_txt(g("hot", "p"))
+k$prev_chg  <- chg(g("PRCP_l1", "rr"));   k$prev_p <- p_txt(g("PRCP_l1", "p"))
+```
+
+@fig-forest shows the other weather estimates after accounting for month, year, weekday, and temperature. Same-day rain has a rate ratio of `r k$rain_rr` (`r k$rain_p`), suggesting little relationship with requests. Rain on the previous day is associated with `r k$prev_chg` requests per inch (`r k$prev_p`). Snow on the ground is associated with `r k$snow_chg` requests (`r k$snow_p`), and days reaching 90°F are associated with `r k$hot_chg` (`r k$hot_p`). Overall, temperature has a stronger relationship with requests than rain or snow, although the estimates should be considered alongside their confidence intervals.
+
+```{r}
+#| label: fig-forest
+#| fig-cap: "Adjusted rate ratios for other weather conditions (95% CI). A value of 1 means no effect."
+#| fig-width: 8
+#| fig-height: 4.5
+
+p_forest <- ggplot(r2, aes(rr, label)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray50") +
+  geom_pointrange(aes(xmin = lo, xmax = hi), color = col_main) +
+  labs(title = "Other weather effects (adjusted)",
+       x = "Rate ratio on daily request volume (95% CI)", y = NULL,
+       caption = "Source: NYC Open Data (311), NOAA NCEI")
+p_forest
+```
+
+### Below Freezing, the Pattern Reverses
+
+```{r}
+#| label: model-cold
+
+w <- d_ok |> filter(month %in% c(11, 12, 1, 2, 3))
+
+# Expected requests from month, weekday, rain and snow cover only (no temperature)
+m_noT <- fit_nb(n ~ factor(ym) + dow + PRCP + snowcover, w)
+w$expected <- predict(m_noT$fit, newdata = w, type = "response")
+
+cold <- w |> filter(tavg <= 32) |> mutate(colder = (32 - tavg) / 10)  # per 10\u00B0F below freezing
+
+m_cold   <- fit_nb(n ~ factor(ym) + dow + PRCP + snowcover + colder, cold)
+r_cold   <- rr_tab(m_cold, "colder")
+m_assist <- fit_nb(assist ~ factor(ym) + dow + PRCP + snowcover + colder, cold)
+m_enc    <- fit_nb(enc    ~ factor(ym) + dow + PRCP + snowcover + colder, cold)
+r_types  <- bind_rows(rr_tab(m_assist, "colder") |> mutate(type = "Non-encampment"),
+                      rr_tab(m_enc, "colder")    |> mutate(type = "Encampment"))
+
+# Bands of cold, observed vs expected, bootstrapped over days
+cold <- cold |>
+  mutate(band = cut(tavg, c(0, 15, 20, 24, 28, 32.01),
+                    labels = c("<15", "15-20", "20-24", "24-28", "28-32")))
+boot_ratio <- function(df, B = 2000)
+  replicate(B, { s <- df[sample.int(nrow(df), replace = TRUE), ]; sum(s$n) / sum(s$expected) })
+bands <- split(cold, cold$band)
+boots <- lapply(bands, boot_ratio)
+ref   <- boots[["28-32"]]
+band_tab <- tibble(band = names(bands),
+                   days = vapply(bands, nrow, integer(1)),
+                   ratio = vapply(bands, function(x) sum(x$n) / sum(x$expected), numeric(1))) |>
+  mutate(rel = ratio / ratio[band == "28-32"],
+         lo  = vapply(band, function(b) quantile(boots[[b]] / ref, 0.025), numeric(1)),
+         hi  = vapply(band, function(b) quantile(boots[[b]] / ref, 0.975), numeric(1)),
+         x   = c("<15" = 12.5, "15-20" = 17.5, "20-24" = 22, "24-28" = 26, "28-32" = 30)[band])
+
+k$n_cold   <- nrow(cold)
+k$n_le20   <- sum(cold$tavg <= 20)
+k$n_lt15   <- sum(cold$tavg < 15)
+k$cold_chg <- chg(r_cold$rr)
+k$cold_pct <- sprintf("%.0f%%", (r_cold$rr - 1) * 100)
+k$cold_ci  <- ci_txt(r_cold$lo, r_cold$hi)
+k$cold_p   <- p_txt(r_cold$p)
+a <- function(x, col) r_types[[col]][r_types$type == x]
+k$assist_chg <- chg(a("Non-encampment", "rr")); k$assist_p <- p_txt(a("Non-encampment", "p"))
+k$enc_rr     <- sprintf("%.2f", a("Encampment", "rr")); k$enc_p <- p_txt(a("Encampment", "p"))
+bt <- function(x, col) band_tab[[col]][band_tab$band == x]
+k$band_2428 <- chg(bt("24-28", "rel")); k$band_2024 <- chg(bt("20-24", "rel"))
+k$band_1520 <- chg(bt("15-20", "rel")); k$band_lt15 <- chg(bt("<15", "rel"))
+k$d_1520 <- bt("15-20", "days"); k$d_lt15 <- bt("<15", "days")
+```
+
+I focused on the `r k$n_cold` November-to-March days at or below 32°F. Each additional 10°F of cold is associated with **`r k$cold_chg`** requests per day (rate ratio `r sprintf("%.2f", r_cold$rr)`, `r k$cold_ci`, `r k$cold_p`). @fig-cold shows the results by temperature band. Compared with 28°F to 32°F days, requests are `r k$band_2428` at 24°F to 28°F, `r k$band_2024` at 20°F to 24°F, `r k$band_1520` at 15°F to 20°F, and `r k$band_lt15` below 15°F. The coldest groups have fewer observations.
+
+```{r}
+#| label: fig-cold
+#| fig-cap: "Requests relative to a typical 28-32\u00B0F day, as the daily average temperature falls below freezing. Left: observed bands (bootstrap 95% CI) and the regression fit. Right: the effect by request type."
+#| fig-width: 12
+#| fig-height: 5.2
+
+tt <- seq(32, 10.5, length.out = 100)
+b_hat <- log(r_cold$rr)
+b_se  <- (log(r_cold$hi) - log(r_cold$lo)) / (2 * 1.96)
+curve <- tibble(tt = tt,
+                fit = exp(b_hat * (30 - tt) / 10),
+                lo  = pmin(exp((b_hat - 1.96 * b_se) * (30 - tt) / 10),
+                           exp((b_hat + 1.96 * b_se) * (30 - tt) / 10)),
+                hi  = pmax(exp((b_hat - 1.96 * b_se) * (30 - tt) / 10),
+                           exp((b_hat + 1.96 * b_se) * (30 - tt) / 10)))
+
+p_cold <- ggplot() +
+  geom_hline(yintercept = 1, linetype = "dashed", color = "gray50") +
+  geom_ribbon(data = curve, aes(tt, ymin = lo, ymax = hi), fill = col_main, alpha = 0.2) +
+  geom_line(data = curve, aes(tt, fit), color = col_main, linewidth = 1.1) +
+  geom_pointrange(data = band_tab, aes(x, rel, ymin = lo, ymax = hi), size = 0.7) +
+  geom_text(data = band_tab, aes(x, 0.8, label = paste(days, "days")), size = 3.3, color = "gray40") +
+  scale_x_reverse() +
+  coord_cartesian(ylim = c(0.78, NA)) +
+  labs(title = "311 homeless-service requests as temperature drops below 32\u00B0F",
+       x = "Daily average temperature (\u00B0F), freezing on the left, colder to the right",
+       y = "Requests relative to a typical 28-32\u00B0F day",
+       caption = "November-March days with average temperature at or below 32\u00B0F.")
+
+p_types <- ggplot(r_types, aes(rr, type)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray50") +
+  geom_pointrange(aes(xmin = lo, xmax = hi), color = col_main, size = 0.7) +
+  labs(title = "Which requests rise?",
+       x = "Rate ratio per 10\u00B0F colder (95% CI)", y = NULL)
+
+p_cold + p_types + plot_layout(widths = c(2.2, 1))
+```
+
+The increase differs between the two groups in the current code. Non-encampment requests increase by `r k$assist_chg` for each 10°F of cold (`r k$assist_p`), while Encampment requests do not show the same increase (rate ratio `r k$enc_rr`, `r k$enc_p`). Since the non-encampment group combines Homeless Person Assistance and Homeless Street Condition, the result cannot be attributed to person-assistance requests alone. The data also cannot explain why reporting changes. One possibility is that residents are more likely to report someone who appears to be at risk during dangerous cold, but this is only a hypothesis.
+
+## Checking the Results
+
+The full-year temperature result uses many more observations than the below-freezing analysis. The latter is based on `r k$n_cold` days, of which `r k$n_le20` were at or below 20°F and `r k$n_lt15` were below 15°F. The coldest estimates are therefore based on relatively few days. Statistical significance also changes depending on the standard error method.
+
+```{r}
+#| label: se-sensitivity
+
+fit_c <- m_cold$fit
+b <- coef(fit_c)["colder"]
+se_tab <- tibble(
+  Method = c("Newey-West, 7-day lag", "Newey-West, 7-day lag, small-sample adjusted",
+             "Cluster by month", "Heteroskedasticity-robust only", "Model-based (ignores dependence)"),
+  V = list(NeweyWest(fit_c, lag = 7, prewhite = FALSE, adjust = FALSE),
+           NeweyWest(fit_c, lag = 7, prewhite = FALSE, adjust = TRUE),
+           vcovCL(fit_c, cluster = cold$ym, type = "HC1"),
+           vcovHC(fit_c, type = "HC1"),
+           vcov(fit_c))) |>
+  mutate(se = vapply(V, function(v) sqrt(v["colder", "colder"]), numeric(1)),
+         `Rate ratio` = exp(b), Lower = exp(b - 1.96 * se), Upper = exp(b + 1.96 * se),
+         `p-value` = 2 * pnorm(-abs(b / se))) |>
+  select(-V, -se)
+
+se_tab |>
+  gt() |>
+  fmt_number(c(`Rate ratio`, Lower, Upper), decimals = 2) |>
+  fmt_number(`p-value`, decimals = 3) |>
+  tab_header(title = md("**Below-Freezing Effect Under Different Standard Errors**"),
+             subtitle = "Per 10\u00B0F colder, November-March days at or below 32\u00B0F") |>
+  tab_source_note("Same point estimate in every row; only the uncertainty changes.") |>
+  tab_options(table.width = pct(100), heading.align = "left",
+              column_labels.font.weight = "bold")
+
+k$p_min <- sprintf("%.3f", min(se_tab$`p-value`))
+k$p_max <- sprintf("%.3f", max(se_tab$`p-value`))
+```
+
+The estimated effect is the same in every row, but the p-value ranges from `r k$p_min` to `r k$p_max` depending on the standard error method. Since statistical significance changes with the method, I treat the below-freezing increase as *suggestive* rather than conclusive. The request-type comparison is also exploratory because it examines a more specific pattern after the overall result was observed.
+
+### Questions Someone Might Ask
+
+*Could this pattern just be caused by the seasons?* The models compare days within the same calendar month and year. A warm Tuesday in March is therefore compared with a cooler Tuesday in March, not with a Tuesday in July.
+
+*Does cold increase the need for help, or change who reports it?* 311 data cannot separate these explanations. More requests could mean that more people are at risk, or that residents are more likely to report someone during extreme weather. Either way, the city still has to respond to the requests it receives.
+
+## Limitations of This Analysis
+
+- **Requests are not people.** 311 data measures public reports, not the number of people experiencing homelessness. Weather may change visibility and reporting, so fewer requests do not necessarily mean less need.
+- **Shelter use is not measured.** Without daily shelter census data, I cannot determine whether shelter use or capacity changes during cold weather.
+- **One weather station.** Central Park represents all five boroughs, although local conditions may differ.
+- **Missing weather observations.** Days without complete weather records are excluded. If these days are concentrated in certain seasons, the estimates could be affected.
+- **Few extreme-cold days.** The coldest groups have few observations, and the bootstrap does not fully account for dependence between nearby days.
+- **Association, not cause.** The models account for calendar patterns, but other events may also affect requests. The results do not prove that temperature causes changes in reporting.
+- **Changes in complaint labels.** Encampment requests are rarely recorded in 2020, and the non-encampment group combines two complaint types. Type-specific findings should therefore be interpreted carefully.
+
+## Discussion: What This Means for Our Team's Question
+
+Our team's overall question asks whether the city's resources have kept pace with changing needs. The geographic analyses show where assistance is needed, while my analysis looks at when demand changes. Requests are higher on warmer days, with about `r k$t_chg` more for each additional 10°F of warmth, and they also increase during very cold weather. The type-specific result needs caution because non-encampment requests combine two complaint types.
+
+These findings show why planning should consider both location and timing. Resources may be placed in the right neighborhoods but still fall short if enough staff are not available when requests increase. My analysis cannot determine whether shelter capacity is sufficient, but it adds evidence that street-level demand changes throughout the year.
+
+## Conclusion and Next Steps
+
+Overall, temperature is related to the number of 311 homeless-service requests, but the relationship changes across the year. Warmer days are associated with more requests, while rain and snow have smaller relationships. Below freezing, requests increase again, although this result is less certain because it is based on fewer days. The request-type comparison also needs caution because the non-encampment group combines two complaint types.
+
+For future research, I would add daily shelter census data to see whether shelter use also increases during very cold weather. I would also include Code Blue dates to examine whether the city's cold-weather response matches the periods when requests increase. Finally, I would combine these results with the geographic findings to see whether neighborhoods with longer outreach response times also experience larger seasonal changes. This would help show whether resources are available in the right places and at the times when they are most needed.
+
+## References
+
+- NYC Open Data. *311 Service Requests from 2020 to Present*. <https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9>
+- NYC Open Data. *Homeless 311*. <https://data.cityofnewyork.us/Social-Services/Homeless-311/heuw-79cz>
+- NOAA National Centers for Environmental Information. *Daily Summaries*, Central Park station (USW00094728). <https://www.ncei.noaa.gov/access/services/data/v1>
+- Office of the New York State Comptroller (March 2026). *DiNapoli Report Analyzes Increases in NYC's Unsheltered Population and Spending*. <https://www.osc.ny.gov/press/releases/2026/03/dinapoli-report-analyzes-increases-nycs-unsheltered-population-and-spending>
+
+```{r}
+#| label: save-figures
+#| include: false
+
+# Figures for the team summary report (copy the PNGs into its summary_report_images folder)
+dir.create("summary_report_images", showWarnings = FALSE)
+ggsave("summary_report_images/weather_monthly_scatter.png", p_monthly, width = 7, height = 5, dpi = 150)
+ggsave("summary_report_images/weather_other_effects.png", p_forest, width = 8, height = 4.5, dpi = 150)
+ggsave("summary_report_images/weather_below_freezing.png",
+       p_cold + p_types + plot_layout(widths = c(2.2, 1)), width = 12, height = 5.2, dpi = 150)
+```
+
+::: {.callout-note title="AI Usage Statement" collapse="true"}
+I used ChatGPT to help review the organization and clarity of the report, improve wording, and explain statistical concepts. I reviewed the suggested changes and remain responsible for the data, code, analysis, interpretation, and final submitted work.
+:::

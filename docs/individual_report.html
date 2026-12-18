@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Raymond Jiang">
+<meta name="dcterms.date" content="2026-12-17">
+
+<title>Weather, Seasons and Demand for NYC Homeless Services – STA 9750 Submission Material</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-634794406cb6504be7fa31fa98eecb56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">STA 9750 Submission Material</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On This Page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <ul class="collapse">
+  <li><a href="#background-and-motivation" id="toc-background-and-motivation" class="nav-link" data-scroll-target="#background-and-motivation">Background and Motivation</a></li>
+  </ul></li>
+  <li><a href="#data-sources-and-preparation" id="toc-data-sources-and-preparation" class="nav-link" data-scroll-target="#data-sources-and-preparation">Data Sources and Preparation</a>
+  <ul class="collapse">
+  <li><a href="#where-the-data-comes-from" id="toc-where-the-data-comes-from" class="nav-link" data-scroll-target="#where-the-data-comes-from">Where the Data Comes From</a></li>
+  </ul></li>
+  <li><a href="#preparing-the-data" id="toc-preparing-the-data" class="nav-link" data-scroll-target="#preparing-the-data">Preparing the Data</a>
+  <ul class="collapse">
+  <li><a href="#building-a-daily-table" id="toc-building-a-daily-table" class="nav-link" data-scroll-target="#building-a-daily-table">Building a Daily Table</a></li>
+  <li><a href="#checking-the-weather-data" id="toc-checking-the-weather-data" class="nav-link" data-scroll-target="#checking-the-weather-data">Checking the Weather Data</a></li>
+  <li><a href="#checking-the-311-data" id="toc-checking-the-311-data" class="nav-link" data-scroll-target="#checking-the-311-data">Checking the 311 Data</a></li>
+  </ul></li>
+  <li><a href="#exploring-the-data" id="toc-exploring-the-data" class="nav-link" data-scroll-target="#exploring-the-data">Exploring the Data</a></li>
+  <li><a href="#methods-measuring-the-effect-of-weather" id="toc-methods-measuring-the-effect-of-weather" class="nav-link" data-scroll-target="#methods-measuring-the-effect-of-weather">Methods: Measuring the Effect of Weather</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#across-the-year-warmer-days-bring-more-requests" id="toc-across-the-year-warmer-days-bring-more-requests" class="nav-link" data-scroll-target="#across-the-year-warmer-days-bring-more-requests">Across the Year, Warmer Days Bring More Requests</a></li>
+  <li><a href="#rain-snow-and-extreme-heat-matter-much-less" id="toc-rain-snow-and-extreme-heat-matter-much-less" class="nav-link" data-scroll-target="#rain-snow-and-extreme-heat-matter-much-less">Rain, Snow, and Extreme Heat Matter Much Less</a></li>
+  <li><a href="#below-freezing-the-pattern-reverses" id="toc-below-freezing-the-pattern-reverses" class="nav-link" data-scroll-target="#below-freezing-the-pattern-reverses">Below Freezing, the Pattern Reverses</a></li>
+  </ul></li>
+  <li><a href="#checking-the-results" id="toc-checking-the-results" class="nav-link" data-scroll-target="#checking-the-results">Checking the Results</a>
+  <ul class="collapse">
+  <li><a href="#questions-someone-might-ask" id="toc-questions-someone-might-ask" class="nav-link" data-scroll-target="#questions-someone-might-ask">Questions Someone Might Ask</a></li>
+  </ul></li>
+  <li><a href="#limitations-of-this-analysis" id="toc-limitations-of-this-analysis" class="nav-link" data-scroll-target="#limitations-of-this-analysis">Limitations of This Analysis</a></li>
+  <li><a href="#discussion-what-this-means-for-our-teams-question" id="toc-discussion-what-this-means-for-our-teams-question" class="nav-link" data-scroll-target="#discussion-what-this-means-for-our-teams-question">Discussion: What This Means for Our Team’s Question</a></li>
+  <li><a href="#conclusion-and-next-steps" id="toc-conclusion-and-next-steps" class="nav-link" data-scroll-target="#conclusion-and-next-steps">Conclusion and Next Steps</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Weather, Seasons and Demand for NYC Homeless Services</h1>
+<p class="subtitle lead">Individual Technical Report: How do seasonal and weather conditions affect resource use?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Raymond Jiang </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 17, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<section id="background-and-motivation" class="level3">
+<h3 class="anchored" data-anchor-id="background-and-motivation">Background and Motivation</h3>
+<blockquote class="blockquote">
+<p><strong>Overarching Question (OQ)</strong>: How has NYC’s homeless population changed over the past decade, and have the city’s shelter and support resources kept pace with that change across neighborhoods?</p>
+<p><strong>Specific Question (SQ)</strong>: Do colder temperatures lead to increases in 311 homeless-service requests, and how do other seasonal and weather conditions affect demand?</p>
+</blockquote>
+<p>Most of our team’s questions focus on where people experiencing homelessness come from and where the city’s resources are located. The Office of the New York State Comptroller reported a 78% increase in New York City’s unsheltered population since 2019. In this report, I focus on timing. Even if services are located in the right neighborhoods, they may not be enough when demand increases during certain times of the year.</p>
+<p>I matched 311 homeless-service requests with daily weather from Central Park. A request is made when someone notices a person who may need help and reports it to the city. The data therefore measures public reports, not the actual number of people experiencing homelessness. I examine how temperature relates to daily requests, whether rain, snow, and extreme heat matter, and whether the pattern changes below freezing.</p>
+</section>
+</section>
+<section id="data-sources-and-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources-and-preparation">Data Sources and Preparation</h2>
+<section id="where-the-data-comes-from" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-data-comes-from">Where the Data Comes From</h3>
+<p>I used two public data sources, both downloaded through their APIs. The first is NYC 311 Service Requests from NYC Open Data. I requested three complaint types: Homeless Person Assistance, Encampment, and Homeless Street Condition, along with only the columns needed for the analysis. The data is downloaded in pages of 50,000 rows and sorted by a fixed field. If the full dataset cannot be reached, the code attempts to use the Homeless 311 dataset used by my teammates.</p>
+<p>The second source is daily weather data from NOAA’s National Centers for Environmental Information. I collected maximum and minimum temperature, precipitation, snowfall, and snow depth from the Central Park station. One station cannot capture weather differences across all five boroughs, which is a limitation of this analysis.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) NYC 311: page through the Socrata API, caching the result on disk</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fetch_311 <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">path =</span> <span class="st">"data/individual_report/311_Service_Requests_from_2020_to_Present_20261128.csv"</span>) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(path) <span class="sc">||</span> <span class="fu">file.info</span>(path)<span class="sc">$</span>size <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dir.create</span>(<span class="fu">dirname</span>(path), <span class="at">showWarnings =</span> <span class="cn">FALSE</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    pull <span class="ot">&lt;-</span> <span class="cf">function</span>(endpoint, <span class="at">where =</span> <span class="cn">NULL</span>) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>      batch <span class="ot">&lt;-</span> <span class="dv">50000</span>; offset <span class="ot">&lt;-</span> <span class="dv">0</span>; pieces <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      <span class="cf">repeat</span> {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        req <span class="ot">&lt;-</span> <span class="fu">request</span>(endpoint) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>          <span class="fu">req_url_query</span>(<span class="st">`</span><span class="at">$select</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"unique_key,created_date,complaint_type,borough,agency"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                        <span class="st">`</span><span class="at">$order</span><span class="st">`</span>  <span class="ot">=</span> <span class="st">"unique_key"</span>,     <span class="co"># stable order so paging is safe</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                        <span class="st">`</span><span class="at">$limit</span><span class="st">`</span>  <span class="ot">=</span> batch, <span class="st">`</span><span class="at">$offset</span><span class="st">`</span> <span class="ot">=</span> offset)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(where)) req <span class="ot">&lt;-</span> <span class="fu">req_url_query</span>(req, <span class="st">`</span><span class="at">$where</span><span class="st">`</span> <span class="ot">=</span> where)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        resp  <span class="ot">&lt;-</span> req <span class="sc">|&gt;</span> <span class="fu">req_retry</span>(<span class="at">max_tries =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span> <span class="fu">req_perform</span>()</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        piece <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">I</span>(<span class="fu">resp_body_string</span>(resp)),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                          <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="fu">col_character</span>()),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>                          <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        pieces[[<span class="fu">length</span>(pieces) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;-</span> piece</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="fu">nrow</span>(piece) <span class="sc">&lt;</span> batch) <span class="cf">break</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        offset <span class="ot">&lt;-</span> offset <span class="sc">+</span> batch</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">bind_rows</span>(pieces)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">pull</span>(<span class="st">"https://data.cityofnewyork.us/resource/erm2-nwe9.csv"</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>           <span class="at">where =</span> <span class="st">"complaint_type in ('Homeless Person Assistance','Encampment','Homeless Street Condition')"</span>),</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      <span class="at">error =</span> <span class="cf">function</span>(e) {</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="fu">warning</span>(<span class="st">"Full 311 pull failed ("</span>, <span class="fu">conditionMessage</span>(e),</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>                <span class="st">"); falling back to the Homeless 311 extract."</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        <span class="fu">pull</span>(<span class="st">"https://data.cityofnewyork.us/resource/heuw-79cz.csv"</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>      })</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">write_csv</span>(out, path)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_csv</span>(path, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="fu">col_character</span>()), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) NOAA NCEI daily summaries for Central Park (no API token needed)</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>fetch_weather <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">path =</span> <span class="st">"data/individual_report/refined_nyc_weather_for_311.csv"</span>,</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>                          <span class="at">start =</span> <span class="st">"2020-01-01"</span>, <span class="at">end =</span> <span class="fu">as.character</span>(<span class="fu">Sys.Date</span>())) {</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(path) <span class="sc">||</span> <span class="fu">file.info</span>(path)<span class="sc">$</span>size <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dir.create</span>(<span class="fu">dirname</span>(path), <span class="at">showWarnings =</span> <span class="cn">FALSE</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    resp <span class="ot">&lt;-</span> <span class="fu">request</span>(<span class="st">"https://www.ncei.noaa.gov/access/services/data/v1"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>      <span class="fu">req_url_query</span>(<span class="at">dataset =</span> <span class="st">"daily-summaries"</span>, <span class="at">stations =</span> <span class="st">"USW00094728"</span>,</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>                    <span class="at">startDate =</span> start, <span class="at">endDate =</span> end,</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>                    <span class="at">dataTypes =</span> <span class="st">"TMAX,TMIN,PRCP,SNOW,SNWD"</span>,</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>                    <span class="at">units =</span> <span class="st">"standard"</span>, <span class="at">format =</span> <span class="st">"csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>      <span class="fu">req_retry</span>(<span class="at">max_tries =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>      <span class="fu">req_perform</span>()</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">writeLines</span>(<span class="fu">resp_body_string</span>(resp), path)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_csv</span>(path, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>raw_311 <span class="ot">&lt;-</span> <span class="fu">fetch_311</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>raw_wx  <span class="ot">&lt;-</span> <span class="fu">fetch_weather</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="preparing-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="preparing-the-data">Preparing the Data</h2>
+<section id="building-a-daily-table" class="level3">
+<h3 class="anchored" data-anchor-id="building-a-daily-table">Building a Daily Table</h3>
+<p>I count each request on its creation date and calculate daily totals. The code separates Encampment requests from all other requests. The second group includes both Homeless Person Assistance and Homeless Street Condition, so I refer to it as non-encampment requests. Days with no requests are assigned zero, and the final day is removed because it may be incomplete.</p>
+<p>Daily average temperature is the midpoint between the maximum and minimum temperatures. Missing snowfall and snow-depth values are set to zero in the code, an assumption that should be checked against NOAA’s documentation.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize 311 column names</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(raw_311) <span class="ot">&lt;-</span> <span class="fu">tolower</span>(<span class="fu">names</span>(raw_311))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(raw_311) <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"[^a-z0-9]+"</span>, <span class="st">"_"</span>, <span class="fu">names</span>(raw_311))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(raw_311) <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"^_|_$"</span>, <span class="st">""</span>, <span class="fu">names</span>(raw_311))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Rename the original NYC Open Data column</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>raw_311 <span class="ot">&lt;-</span> raw_311 <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">complaint_type =</span> problem_formerly_complaint_type</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize weather column names</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(raw_wx) <span class="ot">&lt;-</span> <span class="fu">toupper</span>(<span class="fu">names</span>(raw_wx))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Confirm required columns exist</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">c</span>(<span class="st">"created_date"</span>, <span class="st">"complaint_type"</span>) <span class="sc">%in%</span> <span class="fu">names</span>(raw_311)))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">c</span>(<span class="st">"DATE"</span>, <span class="st">"TMAX"</span>, <span class="st">"TMIN"</span>, <span class="st">"PRCP"</span>) <span class="sc">%in%</span> <span class="fu">names</span>(raw_wx)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>calls <span class="ot">&lt;-</span> raw_311 <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">created =</span> <span class="fu">mdy_hms</span>(created_date, <span class="at">tz =</span> <span class="st">"America/New_York"</span>),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">date    =</span> <span class="fu">as_date</span>(created),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">type    =</span> <span class="fu">if_else</span>(complaint_type <span class="sc">==</span> <span class="st">"Encampment"</span>, <span class="st">"enc"</span>, <span class="st">"assist"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>wx <span class="ot">&lt;-</span> raw_wx <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">date =</span> <span class="fu">as_date</span>(DATE),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">TMAX =</span> <span class="fu">as.numeric</span>(TMAX), <span class="at">TMIN =</span> <span class="fu">as.numeric</span>(TMIN),</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">PRCP =</span> <span class="fu">as.numeric</span>(PRCP),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">SNOW =</span> <span class="fu">replace_na</span>(<span class="fu">as.numeric</span>(SNOW), <span class="dv">0</span>),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">SNWD =</span> <span class="fu">replace_na</span>(<span class="fu">as.numeric</span>(SNWD), <span class="dv">0</span>),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">tavg =</span> (TMAX <span class="sc">+</span> TMIN) <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>end_date <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="fu">max</span>(wx<span class="sc">$</span>date), <span class="fu">max</span>(calls<span class="sc">$</span>date) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>daily_type <span class="ot">&lt;-</span> calls <span class="sc">|&gt;</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(date, type) <span class="sc">|&gt;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> type, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">date =</span> <span class="fu">seq</span>(<span class="fu">as_date</span>(<span class="st">"2020-01-01"</span>), end_date, <span class="at">by =</span> <span class="st">"day"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">count</span>(calls, date, <span class="at">name =</span> <span class="st">"n"</span>), <span class="at">by =</span> <span class="st">"date"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(daily_type, <span class="at">by =</span> <span class="st">"date"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(n, assist, enc), <span class="sc">~</span> <span class="fu">replace_na</span>(.x, <span class="dv">0</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(wx, <span class="at">by =</span> <span class="st">"date"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ym        =</span> <span class="fu">format</span>(date, <span class="st">"%Y-%m"</span>),</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>         <span class="at">dow       =</span> <span class="fu">factor</span>(<span class="fu">wday</span>(date, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">week_start =</span> <span class="dv">1</span>), <span class="at">ordered =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>         <span class="at">month     =</span> <span class="fu">month</span>(date),</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>         <span class="at">year      =</span> <span class="fu">year</span>(date),</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>         <span class="at">t         =</span> tavg <span class="sc">/</span> <span class="dv">10</span>,                    <span class="co"># temperature in units of 10\u00B0F</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>         <span class="at">rain      =</span> <span class="fu">as.integer</span>(PRCP <span class="sc">&gt;=</span> <span class="fl">0.1</span>),</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>         <span class="at">heavy     =</span> <span class="fu">as.integer</span>(PRCP <span class="sc">&gt;=</span> <span class="fl">0.5</span>),</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>         <span class="at">snowcover =</span> <span class="fu">as.integer</span>(SNWD <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>         <span class="at">hot       =</span> <span class="fu">as.integer</span>(TMAX <span class="sc">&gt;=</span> <span class="dv">90</span>),</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>         <span class="at">PRCP_l1   =</span> <span class="fu">lag</span>(PRCP))</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Modeling days: weather must be present (see quality checks below)</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>d_ok <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(tavg), <span class="sc">!</span><span class="fu">is.na</span>(PRCP), <span class="sc">!</span><span class="fu">is.na</span>(PRCP_l1))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="checking-the-weather-data" class="level3">
+<h3 class="anchored" data-anchor-id="checking-the-weather-data">Checking the Weather Data</h3>
+<p>Before fitting the models, I checked for missing weather records and repeated dates. Missing weather matters because the models can only use days with the required observations.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>gap_tab <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Year =</span> year) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="st">`</span><span class="at">Days in window</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">n</span>(),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Days with weather</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(tavg)),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Days missing</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(tavg)),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Share missing</span><span class="st">`</span> <span class="ot">=</span> <span class="st">`</span><span class="at">Days missing</span><span class="st">`</span> <span class="sc">/</span> <span class="st">`</span><span class="at">Days in window</span><span class="st">`</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>gap_tab <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_percent</span>(<span class="st">`</span><span class="at">Share missing</span><span class="st">`</span>, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="fu">md</span>(<span class="st">"**Central Park Weather Coverage by Year**"</span>),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">subtitle =</span> <span class="st">"Days in the 311 window with and without NOAA weather values"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"Source: NOAA NCEI daily summaries, station USW00094728"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.width =</span> <span class="fu">pct</span>(<span class="dv">100</span>), <span class="at">heading.align =</span> <span class="st">"left"</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>              <span class="at">column_labels.font.weight =</span> <span class="st">"bold"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="qtmzrhscsu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qtmzrhscsu table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#qtmzrhscsu thead, #qtmzrhscsu tbody, #qtmzrhscsu tfoot, #qtmzrhscsu tr, #qtmzrhscsu td, #qtmzrhscsu th {
+  border-style: none;
+}
+
+#qtmzrhscsu p {
+  margin: 0;
+  padding: 0;
+}
+
+#qtmzrhscsu .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#qtmzrhscsu .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#qtmzrhscsu .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#qtmzrhscsu .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#qtmzrhscsu .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#qtmzrhscsu .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#qtmzrhscsu .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#qtmzrhscsu .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#qtmzrhscsu .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#qtmzrhscsu .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#qtmzrhscsu .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#qtmzrhscsu .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#qtmzrhscsu .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#qtmzrhscsu .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#qtmzrhscsu .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qtmzrhscsu .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#qtmzrhscsu .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#qtmzrhscsu .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#qtmzrhscsu .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qtmzrhscsu .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#qtmzrhscsu .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qtmzrhscsu .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#qtmzrhscsu .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qtmzrhscsu .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qtmzrhscsu .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qtmzrhscsu .gt_left {
+  text-align: left;
+}
+
+#qtmzrhscsu .gt_center {
+  text-align: center;
+}
+
+#qtmzrhscsu .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#qtmzrhscsu .gt_font_normal {
+  font-weight: normal;
+}
+
+#qtmzrhscsu .gt_font_bold {
+  font-weight: bold;
+}
+
+#qtmzrhscsu .gt_font_italic {
+  font-style: italic;
+}
+
+#qtmzrhscsu .gt_super {
+  font-size: 65%;
+}
+
+#qtmzrhscsu .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#qtmzrhscsu .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#qtmzrhscsu .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#qtmzrhscsu .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#qtmzrhscsu .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#qtmzrhscsu .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#qtmzrhscsu .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#qtmzrhscsu .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#qtmzrhscsu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="5" class="gt_heading gt_title gt_font_normal"><strong>Central Park Weather Coverage by Year</strong></td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="5" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Days in the 311 window with and without NOAA weather values</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="Year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
+<th id="Days-in-window" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Days in window</th>
+<th id="Days-with-weather" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Days with weather</th>
+<th id="Days-missing" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Days missing</th>
+<th id="Share-missing" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Share missing</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2020</td>
+<td class="gt_row gt_right" headers="Days-in-window">32374</td>
+<td class="gt_row gt_right" headers="Days-with-weather">5143</td>
+<td class="gt_row gt_right" headers="Days-missing">27231</td>
+<td class="gt_row gt_right" headers="Share-missing">84.1%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2021</td>
+<td class="gt_row gt_right" headers="Days-in-window">32876</td>
+<td class="gt_row gt_right" headers="Days-with-weather">5107</td>
+<td class="gt_row gt_right" headers="Days-missing">27769</td>
+<td class="gt_row gt_right" headers="Share-missing">84.5%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2022</td>
+<td class="gt_row gt_right" headers="Days-in-window">32158</td>
+<td class="gt_row gt_right" headers="Days-with-weather">5543</td>
+<td class="gt_row gt_right" headers="Days-missing">26615</td>
+<td class="gt_row gt_right" headers="Share-missing">82.8%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2023</td>
+<td class="gt_row gt_right" headers="Days-in-window">3092</td>
+<td class="gt_row gt_right" headers="Days-with-weather">491</td>
+<td class="gt_row gt_right" headers="Days-missing">2601</td>
+<td class="gt_row gt_right" headers="Share-missing">84.1%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2024</td>
+<td class="gt_row gt_right" headers="Days-in-window">33656</td>
+<td class="gt_row gt_right" headers="Days-with-weather">5612</td>
+<td class="gt_row gt_right" headers="Days-missing">28044</td>
+<td class="gt_row gt_right" headers="Share-missing">83.3%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2025</td>
+<td class="gt_row gt_right" headers="Days-in-window">30765</td>
+<td class="gt_row gt_right" headers="Days-with-weather">4979</td>
+<td class="gt_row gt_right" headers="Days-missing">25786</td>
+<td class="gt_row gt_right" headers="Share-missing">83.8%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2026</td>
+<td class="gt_row gt_right" headers="Days-in-window">27797</td>
+<td class="gt_row gt_right" headers="Days-with-weather">4642</td>
+<td class="gt_row gt_right" headers="Days-missing">23155</td>
+<td class="gt_row gt_right" headers="Share-missing">83.3%</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="5" class="gt_sourcenote">Source: NOAA NCEI daily summaries, station USW00094728</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>worst_year <span class="ot">&lt;-</span> gap_tab <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(<span class="st">`</span><span class="at">Share missing</span><span class="st">`</span>, <span class="at">n =</span> <span class="dv">1</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (worst_year<span class="sc">$</span><span class="st">`</span><span class="at">Share missing</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="fl">0.05</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">warning</span>(<span class="st">"More than 5% of days are missing weather in "</span>, worst_year<span class="sc">$</span>Year,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">". Check the station download before interpreting results."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Out of the 192,718 days in the window, 161,201 (83.6%) have no weather record, and I leave them out of every model. If these days were missing at random, we would only lose some precision. However, gaps in certain seasons or years would remove whole parts of the calendar, which is why the table shows the gaps by year and the code gives a warning.</p>
+</section>
+<section id="checking-the-311-data" class="level3">
+<h3 class="anchored" data-anchor-id="checking-the-311-data">Checking the 311 Data</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>type_year <span class="ot">&lt;-</span> calls <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Year =</span> <span class="fu">year</span>(date),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">Type =</span> <span class="fu">if_else</span>(type <span class="sc">==</span> <span class="st">"enc"</span>, <span class="st">"Encampment"</span>, <span class="st">"Non-encampment"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Year, Type) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> Type, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Total =</span> Encampment <span class="sc">+</span> <span class="st">`</span><span class="at">Non-encampment</span><span class="st">`</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>type_year <span class="sc">|&gt;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="fu">c</span>(Encampment, <span class="st">`</span><span class="at">Non-encampment</span><span class="st">`</span>, Total), <span class="at">decimals =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="fu">md</span>(<span class="st">"**Homeless-Related 311 Requests by Year and Type**"</span>),</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>             <span class="at">subtitle =</span> <span class="st">"Requests created per calendar year"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"Source: NYC Open Data (311 Service Requests)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.width =</span> <span class="fu">pct</span>(<span class="dv">100</span>), <span class="at">heading.align =</span> <span class="st">"left"</span>,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>              <span class="at">column_labels.font.weight =</span> <span class="st">"bold"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="vtmhannqpt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vtmhannqpt table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#vtmhannqpt thead, #vtmhannqpt tbody, #vtmhannqpt tfoot, #vtmhannqpt tr, #vtmhannqpt td, #vtmhannqpt th {
+  border-style: none;
+}
+
+#vtmhannqpt p {
+  margin: 0;
+  padding: 0;
+}
+
+#vtmhannqpt .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#vtmhannqpt .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#vtmhannqpt .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#vtmhannqpt .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#vtmhannqpt .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#vtmhannqpt .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#vtmhannqpt .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#vtmhannqpt .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#vtmhannqpt .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#vtmhannqpt .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#vtmhannqpt .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#vtmhannqpt .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#vtmhannqpt .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#vtmhannqpt .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#vtmhannqpt .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vtmhannqpt .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#vtmhannqpt .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#vtmhannqpt .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#vtmhannqpt .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vtmhannqpt .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#vtmhannqpt .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vtmhannqpt .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#vtmhannqpt .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vtmhannqpt .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vtmhannqpt .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vtmhannqpt .gt_left {
+  text-align: left;
+}
+
+#vtmhannqpt .gt_center {
+  text-align: center;
+}
+
+#vtmhannqpt .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#vtmhannqpt .gt_font_normal {
+  font-weight: normal;
+}
+
+#vtmhannqpt .gt_font_bold {
+  font-weight: bold;
+}
+
+#vtmhannqpt .gt_font_italic {
+  font-style: italic;
+}
+
+#vtmhannqpt .gt_super {
+  font-size: 65%;
+}
+
+#vtmhannqpt .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#vtmhannqpt .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#vtmhannqpt .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#vtmhannqpt .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#vtmhannqpt .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#vtmhannqpt .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#vtmhannqpt .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#vtmhannqpt .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#vtmhannqpt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="4" class="gt_heading gt_title gt_font_normal"><strong>Homeless-Related 311 Requests by Year and Type</strong></td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Requests created per calendar year</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="Year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
+<th id="Encampment" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Encampment</th>
+<th id="Non-encampment" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Non-encampment</th>
+<th id="Total" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Total</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2020</td>
+<td class="gt_row gt_right" headers="Encampment">1</td>
+<td class="gt_row gt_right" headers="Non-encampment">26,731</td>
+<td class="gt_row gt_right" headers="Total">26,732</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2021</td>
+<td class="gt_row gt_right" headers="Encampment">5,613</td>
+<td class="gt_row gt_right" headers="Non-encampment">34,037</td>
+<td class="gt_row gt_right" headers="Total">39,650</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2022</td>
+<td class="gt_row gt_right" headers="Encampment">9,421</td>
+<td class="gt_row gt_right" headers="Non-encampment">36,063</td>
+<td class="gt_row gt_right" headers="Total">45,484</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2023</td>
+<td class="gt_row gt_right" headers="Encampment">8,207</td>
+<td class="gt_row gt_right" headers="Non-encampment">39,420</td>
+<td class="gt_row gt_right" headers="Total">47,627</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2024</td>
+<td class="gt_row gt_right" headers="Encampment">12,424</td>
+<td class="gt_row gt_right" headers="Non-encampment">39,566</td>
+<td class="gt_row gt_right" headers="Total">51,990</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2025</td>
+<td class="gt_row gt_right" headers="Encampment">14,278</td>
+<td class="gt_row gt_right" headers="Non-encampment">37,171</td>
+<td class="gt_row gt_right" headers="Total">51,449</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2026</td>
+<td class="gt_row gt_right" headers="Encampment">18,305</td>
+<td class="gt_row gt_right" headers="Non-encampment">33,378</td>
+<td class="gt_row gt_right" headers="Total">51,683</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="4" class="gt_sourcenote">Source: NYC Open Data (311 Service Requests)</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+<p>Two things stand out. Encampment requests are almost absent in 2020 and appear more consistently from 2021 onward, which may reflect a change in how requests were recorded. I therefore avoid interpreting year-to-year changes in this category as direct changes in street conditions. The non-encampment category also combines two complaint types, so it should not be read as Homeless Person Assistance alone.</p>
+<p>Total requests have also increased since 2020. To avoid mixing this growth with temperature effects, the models compare days within the same calendar month and year. I count requests by creation date, regardless of whether they have been closed. These counts reflect what residents notice and report, so changes may reflect both actual need and public reporting.</p>
+</section>
+</section>
+<section id="exploring-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="exploring-the-data">Exploring the Data</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>p_year <span class="ot">&lt;-</span> type_year <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(Encampment, <span class="st">`</span><span class="at">Non-encampment</span><span class="st">`</span>), <span class="at">names_to =</span> <span class="st">"Type"</span>, <span class="at">values_to =</span> <span class="st">"n"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="fu">factor</span>(Year), n, <span class="at">fill =</span> Type)) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.72</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Encampment =</span> col_alt, <span class="st">`</span><span class="at">Non-encampment</span><span class="st">`</span> <span class="ot">=</span> col_main)) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> comma, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>))) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Requests per year"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Requests"</span>, <span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>p_dow <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(dow) <span class="sc">|&gt;</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_calls =</span> <span class="fu">mean</span>(n), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(dow, mean_calls)) <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.7</span>, <span class="at">fill =</span> col_main) <span class="sc">+</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>))) <span class="sc">+</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Average requests by weekday"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Requests per day"</span>,</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Source: NYC Open Data (311)"</span>) <span class="sc">+</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>p_year <span class="sc">+</span> p_dow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-volume" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-volume-1.png" class="img-fluid figure-img" width="960">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Request volume has grown since 2020, and weekdays are busier than weekends.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>As shown in <a href="#fig-volume" class="quarto-xref">Figure&nbsp;1</a>, Sunday has the fewest requests on average, while the middle of the week is busier. I include weekday controls in the models so this pattern is not mistaken for a weather effect.</p>
+<p>In <a href="#fig-monthly" class="quarto-xref">Figure&nbsp;2</a>, warmer months generally have more requests, but later years also have more requests across a range of temperatures. The raw plot therefore combines seasonal changes with growth over time. It shows the overall pattern, but cannot tell us whether temperature itself is related to requests.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>monthly <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(tavg)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ym) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">days =</span> <span class="fu">n</span>(), <span class="at">per_day =</span> <span class="fu">mean</span>(n), <span class="at">temp =</span> <span class="fu">mean</span>(tavg),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">yr =</span> <span class="fu">first</span>(year), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(days <span class="sc">&gt;=</span> <span class="dv">28</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>p_monthly <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(monthly, <span class="fu">aes</span>(temp, per_day, <span class="at">color =</span> yr)) <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.4</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_c</span>(<span class="at">option =</span> <span class="st">"mako"</span>, <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">name =</span> <span class="st">"Year"</span>,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>                        <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2020</span>, <span class="dv">2026</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Raw: warm months have more calls"</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Confounded by season and trend"</span>,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Mean monthly temperature (\u00B0F)"</span>, <span class="at">y =</span> <span class="st">"Average requests per day"</span>,</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Source: NYC Open Data (311), NOAA NCEI"</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>p_monthly</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>r_monthly <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, <span class="fu">cor</span>(monthly<span class="sc">$</span>temp, monthly<span class="sc">$</span>per_day))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-monthly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-monthly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-monthly-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-monthly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Each dot is one month. Warmer months have more requests, but season and growth over time are mixed into this picture.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="methods-measuring-the-effect-of-weather" class="level2">
+<h2 class="anchored" data-anchor-id="methods-measuring-the-effect-of-weather">Methods: Measuring the Effect of Weather</h2>
+<p><strong>The outcome and model.</strong> The outcome is the daily number of 311 requests. I use negative binomial regression because the variation in the counts is larger than their average. Results are reported as <em>rate ratios</em>: 1.13 means 13% more expected requests, while 0.90 means 10% fewer, holding other variables constant.</p>
+<p><strong>Accounting for time.</strong> Each model includes month-year and weekday terms. These controls account for seasonal differences, growth in requests, and weekday patterns. The temperature estimate compares days within the same month and year.</p>
+<p><strong>Uncertainty.</strong> Nearby days may be related, which can make standard errors too small. I use Newey-West standard errors with a seven-observation lag and compare the cold-weather result with other methods. Because dates with missing weather are excluded, seven observations may not always equal seven calendar days.</p>
+<p><strong>Below freezing.</strong> I focus on November through March days at or below 32°F. I estimate the effect of each additional 10°F of cold and compare temperature bands with expected request counts based on month, weekday, precipitation, and snow cover. Bootstrap resampling estimates uncertainty for these comparisons.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Negative binomial fit with dispersion estimated from a Poisson fit,</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># plus Newey-West (7-day) covariance. `MASS::negative.binomial` supplies the family.</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>fit_nb <span class="ot">&lt;-</span> <span class="cf">function</span>(formula, data, <span class="at">lag =</span> <span class="dv">7</span>) {</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  pois  <span class="ot">&lt;-</span> <span class="fu">glm</span>(formula, <span class="at">family =</span> poisson, <span class="at">data =</span> data)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  mu    <span class="ot">&lt;-</span> <span class="fu">fitted</span>(pois)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  y     <span class="ot">&lt;-</span> <span class="fu">model.response</span>(<span class="fu">model.frame</span>(pois))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  alpha <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">sum</span>((y <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> mu) <span class="sc">/</span> <span class="fu">sum</span>(mu<span class="sc">^</span><span class="dv">2</span>), <span class="fl">0.01</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  fit   <span class="ot">&lt;-</span> <span class="fu">glm</span>(formula, <span class="at">family =</span> MASS<span class="sc">::</span><span class="fu">negative.binomial</span>(<span class="at">theta =</span> <span class="dv">1</span> <span class="sc">/</span> alpha), <span class="at">data =</span> data)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">fit =</span> fit, <span class="at">alpha =</span> alpha,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">vcov =</span> <span class="fu">NeweyWest</span>(fit, <span class="at">lag =</span> lag, <span class="at">prewhite =</span> <span class="cn">FALSE</span>, <span class="at">adjust =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Rate ratios with 95% CI and p-values for chosen terms</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>rr_tab <span class="ot">&lt;-</span> <span class="cf">function</span>(m, terms, <span class="at">V =</span> m<span class="sc">$</span>vcov) {</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> <span class="fu">coef</span>(m<span class="sc">$</span>fit)[terms]</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  se  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">diag</span>(V))[terms]</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">term =</span> terms, <span class="at">rr =</span> <span class="fu">exp</span>(est), <span class="at">lo =</span> <span class="fu">exp</span>(est <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se),</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>         <span class="at">hi =</span> <span class="fu">exp</span>(est <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se), <span class="at">p =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(est <span class="sc">/</span> se)))</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="across-the-year-warmer-days-bring-more-requests" class="level3">
+<h3 class="anchored" data-anchor-id="across-the-year-warmer-days-bring-more-requests">Across the Year, Warmer Days Bring More Requests</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">fit_nb</span>(n <span class="sc">~</span> <span class="fu">factor</span>(ym) <span class="sc">+</span> dow <span class="sc">+</span> t <span class="sc">+</span> PRCP <span class="sc">+</span> SNOW, d_ok)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>r1 <span class="ot">&lt;-</span> <span class="fu">rr_tab</span>(m1, <span class="fu">c</span>(<span class="st">"t"</span>, <span class="st">"PRCP"</span>, <span class="st">"SNOW"</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>d_ok <span class="ot">&lt;-</span> d_ok <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">tbin =</span> <span class="fu">cut</span>(tavg, <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">25</span>, <span class="dv">32</span>, <span class="dv">45</span>, <span class="dv">60</span>, <span class="dv">75</span>, <span class="dv">85</span>, <span class="cn">Inf</span>),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"&lt;25"</span>, <span class="st">"25-32"</span>, <span class="st">"32-45"</span>, <span class="st">"45-60"</span>, <span class="st">"60-75"</span>, <span class="st">"75-85"</span>, <span class="st">"&gt;85"</span>)),</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">tbin =</span> <span class="fu">relevel</span>(tbin, <span class="at">ref =</span> <span class="st">"45-60"</span>))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>m_bins <span class="ot">&lt;-</span> <span class="fu">fit_nb</span>(n <span class="sc">~</span> <span class="fu">factor</span>(ym) <span class="sc">+</span> dow <span class="sc">+</span> tbin <span class="sc">+</span> PRCP <span class="sc">+</span> SNOW, d_ok)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>bin_terms <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"tbin"</span>, <span class="fu">setdiff</span>(<span class="fu">levels</span>(d_ok<span class="sc">$</span>tbin), <span class="st">"45-60"</span>))</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>r_bins <span class="ot">&lt;-</span> <span class="fu">rr_tab</span>(m_bins, bin_terms) <span class="sc">|&gt;</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">sub</span>(<span class="st">"^tbin"</span>, <span class="st">""</span>, term)) <span class="sc">|&gt;</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(<span class="fu">tibble</span>(<span class="at">term =</span> <span class="st">"ref"</span>, <span class="at">rr =</span> <span class="dv">1</span>, <span class="at">lo =</span> <span class="dv">1</span>, <span class="at">hi =</span> <span class="dv">1</span>, <span class="at">p =</span> <span class="cn">NA</span>, <span class="at">band =</span> <span class="st">"45-60"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">factor</span>(band, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"&lt;25"</span>, <span class="st">"25-32"</span>, <span class="st">"32-45"</span>, <span class="st">"45-60"</span>, <span class="st">"60-75"</span>, <span class="st">"75-85"</span>, <span class="st">"&gt;85"</span>)))</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>t_chg <span class="ot">&lt;-</span> <span class="fu">chg</span>(r1<span class="sc">$</span>rr[r1<span class="sc">$</span>term <span class="sc">==</span> <span class="st">"t"</span>])</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>t_rr  <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, r1<span class="sc">$</span>rr[r1<span class="sc">$</span>term <span class="sc">==</span> <span class="st">"t"</span>])</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>t_ci  <span class="ot">&lt;-</span> <span class="fu">ci_txt</span>(r1<span class="sc">$</span>lo[r1<span class="sc">$</span>term <span class="sc">==</span> <span class="st">"t"</span>], r1<span class="sc">$</span>hi[r1<span class="sc">$</span>term <span class="sc">==</span> <span class="st">"t"</span>])</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>t_p   <span class="ot">&lt;-</span> <span class="fu">p_txt</span>(r1<span class="sc">$</span>p[r1<span class="sc">$</span>term <span class="sc">==</span> <span class="st">"t"</span>])</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="cf">function</span>(x, col) r_bins[[col]][r_bins<span class="sc">$</span>band <span class="sc">==</span> x]</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>b3245 <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">b</span>(<span class="st">"32-45"</span>, <span class="st">"rr"</span>)); k<span class="sc">$</span>b2532 <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">b</span>(<span class="st">"25-32"</span>, <span class="st">"rr"</span>))</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>b6075 <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">b</span>(<span class="st">"60-75"</span>, <span class="st">"rr"</span>)); k<span class="sc">$</span>b7585 <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">b</span>(<span class="st">"75-85"</span>, <span class="st">"rr"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>After accounting for month, year, and weekday, each additional 10°F of warmth is associated with <strong>10% more</strong> requests per day (rate ratio 1.10, 95% CI 1.09 to 1.11, p &lt; 0.001). This is smaller than the raw monthly relationship because the raw plot also reflects seasonality and growth over time. However, the adjusted relationship remains.</p>
+<p>The relationship also changes across temperature ranges. <a href="#fig-bins" class="quarto-xref">Figure&nbsp;3</a> compares each group with days between 45°F and 60°F in the same month and year. Days between 32°F and 45°F have 21% fewer requests, and days between 25°F and 32°F have 34% fewer. Above 60°F, requests are 8% more at 60°F to 75°F and 9% more at 75°F to 85°F, before leveling off. The next section looks at what happens below freezing.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>p_bins <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(r_bins, <span class="fu">aes</span>(band, rr, <span class="at">group =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> col_main) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">color =</span> col_main) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Adjusted effect of daily temperature"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Daily average temperature (\u00B0F)"</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Requests relative to 45-60\u00B0F days"</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Source: NYC Open Data (311), NOAA NCEI"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>p_bins</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-bins" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-bins-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Requests relative to days of 45-60°F in the same month and weekday, with 95% confidence intervals.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="rain-snow-and-extreme-heat-matter-much-less" class="level3">
+<h3 class="anchored" data-anchor-id="rain-snow-and-extreme-heat-matter-much-less">Rain, Snow, and Extreme Heat Matter Much Less</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">fit_nb</span>(n <span class="sc">~</span> <span class="fu">factor</span>(ym) <span class="sc">+</span> dow <span class="sc">+</span> t <span class="sc">+</span> rain <span class="sc">+</span> heavy <span class="sc">+</span> snowcover <span class="sc">+</span> hot <span class="sc">+</span> PRCP_l1, d_ok)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>r2 <span class="ot">&lt;-</span> <span class="fu">rr_tab</span>(m2, <span class="fu">c</span>(<span class="st">"rain"</span>, <span class="st">"heavy"</span>, <span class="st">"snowcover"</span>, <span class="st">"hot"</span>, <span class="st">"PRCP_l1"</span>, <span class="st">"t"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Rain &gt;= 0.1 in"</span>, <span class="st">"Heavy rain &gt;= 0.5 in"</span>, <span class="st">"Snow on ground"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Hot day &gt;= 90\u00B0F"</span>, <span class="st">"Previous-day rain (per inch)"</span>, <span class="st">"+10\u00B0F warmer"</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>                        <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">c</span>(<span class="st">"Rain &gt;= 0.1 in"</span>, <span class="st">"Heavy rain &gt;= 0.5 in"</span>, <span class="st">"Snow on ground"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>                                       <span class="st">"Hot day &gt;= 90\u00B0F"</span>, <span class="st">"Previous-day rain (per inch)"</span>, <span class="st">"+10\u00B0F warmer"</span>))))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="cf">function</span>(x, col) r2[[col]][r2<span class="sc">$</span>term <span class="sc">==</span> x]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>rain_rr   <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, <span class="fu">g</span>(<span class="st">"rain"</span>, <span class="st">"rr"</span>)); k<span class="sc">$</span>rain_p <span class="ot">&lt;-</span> <span class="fu">p_txt</span>(<span class="fu">g</span>(<span class="st">"rain"</span>, <span class="st">"p"</span>))</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>snow_chg  <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">g</span>(<span class="st">"snowcover"</span>, <span class="st">"rr"</span>)); k<span class="sc">$</span>snow_p <span class="ot">&lt;-</span> <span class="fu">p_txt</span>(<span class="fu">g</span>(<span class="st">"snowcover"</span>, <span class="st">"p"</span>))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>hot_chg   <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">g</span>(<span class="st">"hot"</span>, <span class="st">"rr"</span>));       k<span class="sc">$</span>hot_p  <span class="ot">&lt;-</span> <span class="fu">p_txt</span>(<span class="fu">g</span>(<span class="st">"hot"</span>, <span class="st">"p"</span>))</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>prev_chg  <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">g</span>(<span class="st">"PRCP_l1"</span>, <span class="st">"rr"</span>));   k<span class="sc">$</span>prev_p <span class="ot">&lt;-</span> <span class="fu">p_txt</span>(<span class="fu">g</span>(<span class="st">"PRCP_l1"</span>, <span class="st">"p"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><a href="#fig-forest" class="quarto-xref">Figure&nbsp;4</a> shows the other weather estimates after accounting for month, year, weekday, and temperature. Same-day rain has a rate ratio of 0.99 (p = 0.226), suggesting little relationship with requests. Rain on the previous day is associated with 4% fewer requests per inch (p &lt; 0.001). Snow on the ground is associated with 2% more requests (p = 0.459), and days reaching 90°F are associated with 10% fewer (p &lt; 0.001). Overall, temperature has a stronger relationship with requests than rain or snow, although the estimates should be considered alongside their confidence intervals.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>p_forest <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(r2, <span class="fu">aes</span>(rr, label)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> lo, <span class="at">xmax =</span> hi), <span class="at">color =</span> col_main) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Other weather effects (adjusted)"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Rate ratio on daily request volume (95% CI)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Source: NYC Open Data (311), NOAA NCEI"</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>p_forest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-forest" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-forest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-forest-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-forest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Adjusted rate ratios for other weather conditions (95% CI). A value of 1 means no effect.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="below-freezing-the-pattern-reverses" class="level3">
+<h3 class="anchored" data-anchor-id="below-freezing-the-pattern-reverses">Below Freezing, the Pattern Reverses</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> d_ok <span class="sc">|&gt;</span> <span class="fu">filter</span>(month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Expected requests from month, weekday, rain and snow cover only (no temperature)</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>m_noT <span class="ot">&lt;-</span> <span class="fu">fit_nb</span>(n <span class="sc">~</span> <span class="fu">factor</span>(ym) <span class="sc">+</span> dow <span class="sc">+</span> PRCP <span class="sc">+</span> snowcover, w)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>w<span class="sc">$</span>expected <span class="ot">&lt;-</span> <span class="fu">predict</span>(m_noT<span class="sc">$</span>fit, <span class="at">newdata =</span> w, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>cold <span class="ot">&lt;-</span> w <span class="sc">|&gt;</span> <span class="fu">filter</span>(tavg <span class="sc">&lt;=</span> <span class="dv">32</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">colder =</span> (<span class="dv">32</span> <span class="sc">-</span> tavg) <span class="sc">/</span> <span class="dv">10</span>)  <span class="co"># per 10\u00B0F below freezing</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>m_cold   <span class="ot">&lt;-</span> <span class="fu">fit_nb</span>(n <span class="sc">~</span> <span class="fu">factor</span>(ym) <span class="sc">+</span> dow <span class="sc">+</span> PRCP <span class="sc">+</span> snowcover <span class="sc">+</span> colder, cold)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>r_cold   <span class="ot">&lt;-</span> <span class="fu">rr_tab</span>(m_cold, <span class="st">"colder"</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>m_assist <span class="ot">&lt;-</span> <span class="fu">fit_nb</span>(assist <span class="sc">~</span> <span class="fu">factor</span>(ym) <span class="sc">+</span> dow <span class="sc">+</span> PRCP <span class="sc">+</span> snowcover <span class="sc">+</span> colder, cold)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>m_enc    <span class="ot">&lt;-</span> <span class="fu">fit_nb</span>(enc    <span class="sc">~</span> <span class="fu">factor</span>(ym) <span class="sc">+</span> dow <span class="sc">+</span> PRCP <span class="sc">+</span> snowcover <span class="sc">+</span> colder, cold)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>r_types  <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">rr_tab</span>(m_assist, <span class="st">"colder"</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">type =</span> <span class="st">"Non-encampment"</span>),</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">rr_tab</span>(m_enc, <span class="st">"colder"</span>)    <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">type =</span> <span class="st">"Encampment"</span>))</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Bands of cold, observed vs expected, bootstrapped over days</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>cold <span class="ot">&lt;-</span> cold <span class="sc">|&gt;</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">cut</span>(tavg, <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">28</span>, <span class="fl">32.01</span>),</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"&lt;15"</span>, <span class="st">"15-20"</span>, <span class="st">"20-24"</span>, <span class="st">"24-28"</span>, <span class="st">"28-32"</span>)))</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>boot_ratio <span class="ot">&lt;-</span> <span class="cf">function</span>(df, <span class="at">B =</span> <span class="dv">2000</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">replicate</span>(B, { s <span class="ot">&lt;-</span> df[<span class="fu">sample.int</span>(<span class="fu">nrow</span>(df), <span class="at">replace =</span> <span class="cn">TRUE</span>), ]; <span class="fu">sum</span>(s<span class="sc">$</span>n) <span class="sc">/</span> <span class="fu">sum</span>(s<span class="sc">$</span>expected) })</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>bands <span class="ot">&lt;-</span> <span class="fu">split</span>(cold, cold<span class="sc">$</span>band)</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>boots <span class="ot">&lt;-</span> <span class="fu">lapply</span>(bands, boot_ratio)</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>ref   <span class="ot">&lt;-</span> boots[[<span class="st">"28-32"</span>]]</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>band_tab <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">band =</span> <span class="fu">names</span>(bands),</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>                   <span class="at">days =</span> <span class="fu">vapply</span>(bands, nrow, <span class="fu">integer</span>(<span class="dv">1</span>)),</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>                   <span class="at">ratio =</span> <span class="fu">vapply</span>(bands, <span class="cf">function</span>(x) <span class="fu">sum</span>(x<span class="sc">$</span>n) <span class="sc">/</span> <span class="fu">sum</span>(x<span class="sc">$</span>expected), <span class="fu">numeric</span>(<span class="dv">1</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rel =</span> ratio <span class="sc">/</span> ratio[band <span class="sc">==</span> <span class="st">"28-32"</span>],</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>         <span class="at">lo  =</span> <span class="fu">vapply</span>(band, <span class="cf">function</span>(b) <span class="fu">quantile</span>(boots[[b]] <span class="sc">/</span> ref, <span class="fl">0.025</span>), <span class="fu">numeric</span>(<span class="dv">1</span>)),</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>         <span class="at">hi  =</span> <span class="fu">vapply</span>(band, <span class="cf">function</span>(b) <span class="fu">quantile</span>(boots[[b]] <span class="sc">/</span> ref, <span class="fl">0.975</span>), <span class="fu">numeric</span>(<span class="dv">1</span>)),</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>         <span class="at">x   =</span> <span class="fu">c</span>(<span class="st">"&lt;15"</span> <span class="ot">=</span> <span class="fl">12.5</span>, <span class="st">"15-20"</span> <span class="ot">=</span> <span class="fl">17.5</span>, <span class="st">"20-24"</span> <span class="ot">=</span> <span class="dv">22</span>, <span class="st">"24-28"</span> <span class="ot">=</span> <span class="dv">26</span>, <span class="st">"28-32"</span> <span class="ot">=</span> <span class="dv">30</span>)[band])</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>n_cold   <span class="ot">&lt;-</span> <span class="fu">nrow</span>(cold)</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>n_le20   <span class="ot">&lt;-</span> <span class="fu">sum</span>(cold<span class="sc">$</span>tavg <span class="sc">&lt;=</span> <span class="dv">20</span>)</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>n_lt15   <span class="ot">&lt;-</span> <span class="fu">sum</span>(cold<span class="sc">$</span>tavg <span class="sc">&lt;</span> <span class="dv">15</span>)</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>cold_chg <span class="ot">&lt;-</span> <span class="fu">chg</span>(r_cold<span class="sc">$</span>rr)</span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>cold_pct <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.0f%%"</span>, (r_cold<span class="sc">$</span>rr <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">100</span>)</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>cold_ci  <span class="ot">&lt;-</span> <span class="fu">ci_txt</span>(r_cold<span class="sc">$</span>lo, r_cold<span class="sc">$</span>hi)</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>cold_p   <span class="ot">&lt;-</span> <span class="fu">p_txt</span>(r_cold<span class="sc">$</span>p)</span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="cf">function</span>(x, col) r_types[[col]][r_types<span class="sc">$</span>type <span class="sc">==</span> x]</span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>assist_chg <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">a</span>(<span class="st">"Non-encampment"</span>, <span class="st">"rr"</span>)); k<span class="sc">$</span>assist_p <span class="ot">&lt;-</span> <span class="fu">p_txt</span>(<span class="fu">a</span>(<span class="st">"Non-encampment"</span>, <span class="st">"p"</span>))</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>enc_rr     <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, <span class="fu">a</span>(<span class="st">"Encampment"</span>, <span class="st">"rr"</span>)); k<span class="sc">$</span>enc_p <span class="ot">&lt;-</span> <span class="fu">p_txt</span>(<span class="fu">a</span>(<span class="st">"Encampment"</span>, <span class="st">"p"</span>))</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>bt <span class="ot">&lt;-</span> <span class="cf">function</span>(x, col) band_tab[[col]][band_tab<span class="sc">$</span>band <span class="sc">==</span> x]</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>band_2428 <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">bt</span>(<span class="st">"24-28"</span>, <span class="st">"rel"</span>)); k<span class="sc">$</span>band_2024 <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">bt</span>(<span class="st">"20-24"</span>, <span class="st">"rel"</span>))</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>band_1520 <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">bt</span>(<span class="st">"15-20"</span>, <span class="st">"rel"</span>)); k<span class="sc">$</span>band_lt15 <span class="ot">&lt;-</span> <span class="fu">chg</span>(<span class="fu">bt</span>(<span class="st">"&lt;15"</span>, <span class="st">"rel"</span>))</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>d_1520 <span class="ot">&lt;-</span> <span class="fu">bt</span>(<span class="st">"15-20"</span>, <span class="st">"days"</span>); k<span class="sc">$</span>d_lt15 <span class="ot">&lt;-</span> <span class="fu">bt</span>(<span class="st">"&lt;15"</span>, <span class="st">"days"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>I focused on the 2795 November-to-March days at or below 32°F. Each additional 10°F of cold is associated with <strong>5% more</strong> requests per day (rate ratio 1.05, 95% CI 0.93 to 1.18, p = 0.471). <a href="#fig-cold" class="quarto-xref">Figure&nbsp;5</a> shows the results by temperature band. Compared with 28°F to 32°F days, requests are 2% more at 24°F to 28°F, 16% more at 20°F to 24°F, 40% more at 15°F to 20°F, and 43% more below 15°F. The coldest groups have fewer observations.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>tt <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">32</span>, <span class="fl">10.5</span>, <span class="at">length.out =</span> <span class="dv">100</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>b_hat <span class="ot">&lt;-</span> <span class="fu">log</span>(r_cold<span class="sc">$</span>rr)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>b_se  <span class="ot">&lt;-</span> (<span class="fu">log</span>(r_cold<span class="sc">$</span>hi) <span class="sc">-</span> <span class="fu">log</span>(r_cold<span class="sc">$</span>lo)) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> <span class="fl">1.96</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>curve <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">tt =</span> tt,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">fit =</span> <span class="fu">exp</span>(b_hat <span class="sc">*</span> (<span class="dv">30</span> <span class="sc">-</span> tt) <span class="sc">/</span> <span class="dv">10</span>),</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">lo  =</span> <span class="fu">pmin</span>(<span class="fu">exp</span>((b_hat <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> b_se) <span class="sc">*</span> (<span class="dv">30</span> <span class="sc">-</span> tt) <span class="sc">/</span> <span class="dv">10</span>),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>                           <span class="fu">exp</span>((b_hat <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> b_se) <span class="sc">*</span> (<span class="dv">30</span> <span class="sc">-</span> tt) <span class="sc">/</span> <span class="dv">10</span>)),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>                <span class="at">hi  =</span> <span class="fu">pmax</span>(<span class="fu">exp</span>((b_hat <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> b_se) <span class="sc">*</span> (<span class="dv">30</span> <span class="sc">-</span> tt) <span class="sc">/</span> <span class="dv">10</span>),</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>                           <span class="fu">exp</span>((b_hat <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> b_se) <span class="sc">*</span> (<span class="dv">30</span> <span class="sc">-</span> tt) <span class="sc">/</span> <span class="dv">10</span>)))</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>p_cold <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> curve, <span class="fu">aes</span>(tt, <span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">fill =</span> col_main, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> curve, <span class="fu">aes</span>(tt, fit), <span class="at">color =</span> col_main, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="at">data =</span> band_tab, <span class="fu">aes</span>(x, rel, <span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">size =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> band_tab, <span class="fu">aes</span>(x, <span class="fl">0.8</span>, <span class="at">label =</span> <span class="fu">paste</span>(days, <span class="st">"days"</span>)), <span class="at">size =</span> <span class="fl">3.3</span>, <span class="at">color =</span> <span class="st">"gray40"</span>) <span class="sc">+</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_reverse</span>() <span class="sc">+</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.78</span>, <span class="cn">NA</span>)) <span class="sc">+</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"311 homeless-service requests as temperature drops below 32\u00B0F"</span>,</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Daily average temperature (\u00B0F), freezing on the left, colder to the right"</span>,</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Requests relative to a typical 28-32\u00B0F day"</span>,</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"November-March days with average temperature at or below 32\u00B0F."</span>)</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>p_types <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(r_types, <span class="fu">aes</span>(rr, type)) <span class="sc">+</span></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> lo, <span class="at">xmax =</span> hi), <span class="at">color =</span> col_main, <span class="at">size =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Which requests rise?"</span>,</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Rate ratio per 10\u00B0F colder (95% CI)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>p_cold <span class="sc">+</span> p_types <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">widths =</span> <span class="fu">c</span>(<span class="fl">2.2</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-cold" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-cold-1.png" class="img-fluid figure-img" width="1152">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Requests relative to a typical 28-32°F day, as the daily average temperature falls below freezing. Left: observed bands (bootstrap 95% CI) and the regression fit. Right: the effect by request type.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The increase differs between the two groups in the current code. Non-encampment requests increase by 11% more for each 10°F of cold (p = 0.099), while Encampment requests do not show the same increase (rate ratio 0.76, p = 0.001). Since the non-encampment group combines Homeless Person Assistance and Homeless Street Condition, the result cannot be attributed to person-assistance requests alone. The data also cannot explain why reporting changes. One possibility is that residents are more likely to report someone who appears to be at risk during dangerous cold, but this is only a hypothesis.</p>
+</section>
+</section>
+<section id="checking-the-results" class="level2">
+<h2 class="anchored" data-anchor-id="checking-the-results">Checking the Results</h2>
+<p>The full-year temperature result uses many more observations than the below-freezing analysis. The latter is based on 2795 days, of which 374 were at or below 20°F and 116 were below 15°F. The coldest estimates are therefore based on relatively few days. Statistical significance also changes depending on the standard error method.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fit_c <span class="ot">&lt;-</span> m_cold<span class="sc">$</span>fit</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_c)[<span class="st">"colder"</span>]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>se_tab <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Method =</span> <span class="fu">c</span>(<span class="st">"Newey-West, 7-day lag"</span>, <span class="st">"Newey-West, 7-day lag, small-sample adjusted"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Cluster by month"</span>, <span class="st">"Heteroskedasticity-robust only"</span>, <span class="st">"Model-based (ignores dependence)"</span>),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">V =</span> <span class="fu">list</span>(<span class="fu">NeweyWest</span>(fit_c, <span class="at">lag =</span> <span class="dv">7</span>, <span class="at">prewhite =</span> <span class="cn">FALSE</span>, <span class="at">adjust =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>           <span class="fu">NeweyWest</span>(fit_c, <span class="at">lag =</span> <span class="dv">7</span>, <span class="at">prewhite =</span> <span class="cn">FALSE</span>, <span class="at">adjust =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>           <span class="fu">vcovCL</span>(fit_c, <span class="at">cluster =</span> cold<span class="sc">$</span>ym, <span class="at">type =</span> <span class="st">"HC1"</span>),</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>           <span class="fu">vcovHC</span>(fit_c, <span class="at">type =</span> <span class="st">"HC1"</span>),</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>           <span class="fu">vcov</span>(fit_c))) <span class="sc">|&gt;</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">se =</span> <span class="fu">vapply</span>(V, <span class="cf">function</span>(v) <span class="fu">sqrt</span>(v[<span class="st">"colder"</span>, <span class="st">"colder"</span>]), <span class="fu">numeric</span>(<span class="dv">1</span>)),</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Rate ratio</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">exp</span>(b), <span class="at">Lower =</span> <span class="fu">exp</span>(b <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se), <span class="at">Upper =</span> <span class="fu">exp</span>(b <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se),</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">p-value</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(b <span class="sc">/</span> se))) <span class="sc">|&gt;</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>V, <span class="sc">-</span>se)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>se_tab <span class="sc">|&gt;</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="fu">c</span>(<span class="st">`</span><span class="at">Rate ratio</span><span class="st">`</span>, Lower, Upper), <span class="at">decimals =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="st">`</span><span class="at">p-value</span><span class="st">`</span>, <span class="at">decimals =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="fu">md</span>(<span class="st">"**Below-Freezing Effect Under Different Standard Errors**"</span>),</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>             <span class="at">subtitle =</span> <span class="st">"Per 10\u00B0F colder, November-March days at or below 32\u00B0F"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"Same point estimate in every row; only the uncertainty changes."</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.width =</span> <span class="fu">pct</span>(<span class="dv">100</span>), <span class="at">heading.align =</span> <span class="st">"left"</span>,</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>              <span class="at">column_labels.font.weight =</span> <span class="st">"bold"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="vjokxqgsvy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vjokxqgsvy table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#vjokxqgsvy thead, #vjokxqgsvy tbody, #vjokxqgsvy tfoot, #vjokxqgsvy tr, #vjokxqgsvy td, #vjokxqgsvy th {
+  border-style: none;
+}
+
+#vjokxqgsvy p {
+  margin: 0;
+  padding: 0;
+}
+
+#vjokxqgsvy .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#vjokxqgsvy .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#vjokxqgsvy .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#vjokxqgsvy .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#vjokxqgsvy .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#vjokxqgsvy .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#vjokxqgsvy .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#vjokxqgsvy .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#vjokxqgsvy .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#vjokxqgsvy .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#vjokxqgsvy .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#vjokxqgsvy .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#vjokxqgsvy .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#vjokxqgsvy .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#vjokxqgsvy .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vjokxqgsvy .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#vjokxqgsvy .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#vjokxqgsvy .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#vjokxqgsvy .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vjokxqgsvy .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#vjokxqgsvy .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vjokxqgsvy .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#vjokxqgsvy .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vjokxqgsvy .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vjokxqgsvy .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vjokxqgsvy .gt_left {
+  text-align: left;
+}
+
+#vjokxqgsvy .gt_center {
+  text-align: center;
+}
+
+#vjokxqgsvy .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#vjokxqgsvy .gt_font_normal {
+  font-weight: normal;
+}
+
+#vjokxqgsvy .gt_font_bold {
+  font-weight: bold;
+}
+
+#vjokxqgsvy .gt_font_italic {
+  font-style: italic;
+}
+
+#vjokxqgsvy .gt_super {
+  font-size: 65%;
+}
+
+#vjokxqgsvy .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#vjokxqgsvy .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#vjokxqgsvy .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#vjokxqgsvy .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#vjokxqgsvy .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#vjokxqgsvy .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#vjokxqgsvy .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#vjokxqgsvy .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#vjokxqgsvy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="5" class="gt_heading gt_title gt_font_normal"><strong>Below-Freezing Effect Under Different Standard Errors</strong></td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="5" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Per 10°F colder, November-March days at or below 32°F</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="Method" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Method</th>
+<th id="Rate-ratio" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Rate ratio</th>
+<th id="Lower" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Lower</th>
+<th id="Upper" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Upper</th>
+<th id="p-value" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">p-value</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Method">Newey-West, 7-day lag</td>
+<td class="gt_row gt_right" headers="Rate-ratio">1.05</td>
+<td class="gt_row gt_right" headers="Lower">0.93</td>
+<td class="gt_row gt_right" headers="Upper">1.18</td>
+<td class="gt_row gt_right" headers="p-value">0.471</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Method">Newey-West, 7-day lag, small-sample adjusted</td>
+<td class="gt_row gt_right" headers="Rate-ratio">1.05</td>
+<td class="gt_row gt_right" headers="Lower">0.93</td>
+<td class="gt_row gt_right" headers="Upper">1.18</td>
+<td class="gt_row gt_right" headers="p-value">0.474</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Method">Cluster by month</td>
+<td class="gt_row gt_right" headers="Rate-ratio">1.05</td>
+<td class="gt_row gt_right" headers="Lower">0.77</td>
+<td class="gt_row gt_right" headers="Upper">1.43</td>
+<td class="gt_row gt_right" headers="p-value">0.777</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Method">Heteroskedasticity-robust only</td>
+<td class="gt_row gt_right" headers="Rate-ratio">1.05</td>
+<td class="gt_row gt_right" headers="Lower">0.99</td>
+<td class="gt_row gt_right" headers="Upper">1.10</td>
+<td class="gt_row gt_right" headers="p-value">0.107</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Method">Model-based (ignores dependence)</td>
+<td class="gt_row gt_right" headers="Rate-ratio">1.05</td>
+<td class="gt_row gt_right" headers="Lower">1.00</td>
+<td class="gt_row gt_right" headers="Upper">1.10</td>
+<td class="gt_row gt_right" headers="p-value">0.074</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="5" class="gt_sourcenote">Same point estimate in every row; only the uncertainty changes.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>p_min <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, <span class="fu">min</span>(se_tab<span class="sc">$</span><span class="st">`</span><span class="at">p-value</span><span class="st">`</span>))</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>k<span class="sc">$</span>p_max <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, <span class="fu">max</span>(se_tab<span class="sc">$</span><span class="st">`</span><span class="at">p-value</span><span class="st">`</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The estimated effect is the same in every row, but the p-value ranges from 0.074 to 0.777 depending on the standard error method. Since statistical significance changes with the method, I treat the below-freezing increase as <em>suggestive</em> rather than conclusive. The request-type comparison is also exploratory because it examines a more specific pattern after the overall result was observed.</p>
+<section id="questions-someone-might-ask" class="level3">
+<h3 class="anchored" data-anchor-id="questions-someone-might-ask">Questions Someone Might Ask</h3>
+<p><em>Could this pattern just be caused by the seasons?</em> The models compare days within the same calendar month and year. A warm Tuesday in March is therefore compared with a cooler Tuesday in March, not with a Tuesday in July.</p>
+<p><em>Does cold increase the need for help, or change who reports it?</em> 311 data cannot separate these explanations. More requests could mean that more people are at risk, or that residents are more likely to report someone during extreme weather. Either way, the city still has to respond to the requests it receives.</p>
+</section>
+</section>
+<section id="limitations-of-this-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-of-this-analysis">Limitations of This Analysis</h2>
+<ul>
+<li><strong>Requests are not people.</strong> 311 data measures public reports, not the number of people experiencing homelessness. Weather may change visibility and reporting, so fewer requests do not necessarily mean less need.</li>
+<li><strong>Shelter use is not measured.</strong> Without daily shelter census data, I cannot determine whether shelter use or capacity changes during cold weather.</li>
+<li><strong>One weather station.</strong> Central Park represents all five boroughs, although local conditions may differ.</li>
+<li><strong>Missing weather observations.</strong> Days without complete weather records are excluded. If these days are concentrated in certain seasons, the estimates could be affected.</li>
+<li><strong>Few extreme-cold days.</strong> The coldest groups have few observations, and the bootstrap does not fully account for dependence between nearby days.</li>
+<li><strong>Association, not cause.</strong> The models account for calendar patterns, but other events may also affect requests. The results do not prove that temperature causes changes in reporting.</li>
+<li><strong>Changes in complaint labels.</strong> Encampment requests are rarely recorded in 2020, and the non-encampment group combines two complaint types. Type-specific findings should therefore be interpreted carefully.</li>
+</ul>
+</section>
+<section id="discussion-what-this-means-for-our-teams-question" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-what-this-means-for-our-teams-question">Discussion: What This Means for Our Team’s Question</h2>
+<p>Our team’s overall question asks whether the city’s resources have kept pace with changing needs. The geographic analyses show where assistance is needed, while my analysis looks at when demand changes. Requests are higher on warmer days, with about 10% more more for each additional 10°F of warmth, and they also increase during very cold weather. The type-specific result needs caution because non-encampment requests combine two complaint types.</p>
+<p>These findings show why planning should consider both location and timing. Resources may be placed in the right neighborhoods but still fall short if enough staff are not available when requests increase. My analysis cannot determine whether shelter capacity is sufficient, but it adds evidence that street-level demand changes throughout the year.</p>
+</section>
+<section id="conclusion-and-next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion-and-next-steps">Conclusion and Next Steps</h2>
+<p>Overall, temperature is related to the number of 311 homeless-service requests, but the relationship changes across the year. Warmer days are associated with more requests, while rain and snow have smaller relationships. Below freezing, requests increase again, although this result is less certain because it is based on fewer days. The request-type comparison also needs caution because the non-encampment group combines two complaint types.</p>
+<p>For future research, I would add daily shelter census data to see whether shelter use also increases during very cold weather. I would also include Code Blue dates to examine whether the city’s cold-weather response matches the periods when requests increase. Finally, I would combine these results with the geographic findings to see whether neighborhoods with longer outreach response times also experience larger seasonal changes. This would help show whether resources are available in the right places and at the times when they are most needed.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>NYC Open Data. <em>311 Service Requests from 2020 to Present</em>. <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9" class="uri">https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9</a></li>
+<li>NYC Open Data. <em>Homeless 311</em>. <a href="https://data.cityofnewyork.us/Social-Services/Homeless-311/heuw-79cz" class="uri">https://data.cityofnewyork.us/Social-Services/Homeless-311/heuw-79cz</a></li>
+<li>NOAA National Centers for Environmental Information. <em>Daily Summaries</em>, Central Park station (USW00094728). <a href="https://www.ncei.noaa.gov/access/services/data/v1" class="uri">https://www.ncei.noaa.gov/access/services/data/v1</a></li>
+<li>Office of the New York State Comptroller (March 2026). <em>DiNapoli Report Analyzes Increases in NYC’s Unsheltered Population and Spending</em>. <a href="https://www.osc.ny.gov/press/releases/2026/03/dinapoli-report-analyzes-increases-nycs-unsheltered-population-and-spending" class="uri">https://www.osc.ny.gov/press/releases/2026/03/dinapoli-report-analyzes-increases-nycs-unsheltered-population-and-spending</a></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="AI Usage Statement">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>AI Usage Statement
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>I used ChatGPT to help review the organization and clarity of the report, improve wording, and explain statistical concepts. I reviewed the suggested changes and remain responsible for the data, code, analysis, interpretation, and final submitted work.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rayj1981\.github\.io\/STA9750-2026-FALL\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
